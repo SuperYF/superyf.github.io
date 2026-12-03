@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拼图匠 GridLab - 应用支持 / App Support</title>
+<style>
+  :root{
+    --bg:#f5f5f7;
+    --card:#ffffff;
+    --text:#1d1d1f;
+    --text-soft:#515154;
+    --text-faint:#86868b;
+    --brand:#2b6cf6;
+    --brand-soft:#eaf1ff;
+    --line:#e3e3e8;
+    --ok:#0f9d58;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Apple Color Emoji",sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:24px 18px 64px;}
+
+  /* 顶部导航 */
+  .topnav{
+    display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:12px 14px;margin-bottom:16px;font-size:14px;
+  }
+  .topnav .brandtag{font-weight:700;margin-right:auto;letter-spacing:.2px;}
+  .topnav a{
+    color:var(--brand);text-decoration:none;padding:5px 10px;border-radius:8px;
+    background:var(--brand-soft);white-space:nowrap;
+  }
+  .topnav a:hover{opacity:.8;}
+  .topnav a.current{background:var(--brand);color:#fff;}
+
+  /* 头部 */
+  header.hero{
+    background:linear-gradient(135deg,#2b6cf6 0%,#5a8dff 55%,#22c1c3 100%);
+    color:#fff;border-radius:18px;padding:26px 22px;margin-bottom:18px;
+  }
+  header.hero h1{margin:0 0 6px;font-size:25px;letter-spacing:.3px;}
+  header.hero p{margin:0;font-size:14px;opacity:.92;}
+  .meta{
+    display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;
+  }
+  .meta span{
+    background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);
+    padding:3px 9px;border-radius:20px;font-size:12px;
+  }
+
+  /* 语言切换 */
+  .langbar{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:12px 14px;margin-bottom:16px;
+    display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  }
+  .langbar label{font-size:13px;color:var(--text-faint);margin-right:2px;}
+  #langSelect{
+    font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;
+    background:#fff;color:var(--text);min-width:170px;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .chips button{
+    border:1px solid var(--line);background:#fff;color:var(--text-soft);
+    font-size:12px;padding:4px 9px;border-radius:14px;cursor:pointer;
+  }
+  .chips button.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+
+  /* 卡片 */
+  section.pane{display:none;}
+  section.pane.active{display:block;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 20px;margin-bottom:14px;
+  }
+  .card h2{
+    font-size:18px;margin:0 0 12px;padding-bottom:9px;border-bottom:1px solid var(--line);
+  }
+  .card h3{font-size:15px;margin:16px 0 6px;color:var(--brand);}
+  .card p{margin:0 0 10px;color:var(--text-soft);font-size:15px;}
+  .card ul{margin:0 0 10px;padding-left:20px;color:var(--text-soft);font-size:15px;}
+  .card li{margin-bottom:5px;}
+  .card a{color:var(--brand);}
+  .mailbox{
+    display:inline-block;background:var(--brand-soft);border:1px dashed var(--brand);
+    padding:8px 12px;border-radius:10px;font-weight:600;color:var(--brand)!important;
+    text-decoration:none;word-break:break-all;
+  }
+  .qa{border-bottom:1px dashed var(--line);padding:10px 0;}
+  .qa:last-child{border-bottom:none;}
+  .qa b{display:block;color:var(--text);font-size:15px;margin-bottom:3px;}
+  .qa span{color:var(--text-soft);font-size:14.5px;}
+  .badge-ok{
+    display:inline-block;background:#e6f7ee;color:var(--ok);
+    font-size:12px;padding:2px 8px;border-radius:12px;margin-left:6px;
+  }
+  footer{color:var(--text-faint);font-size:12.5px;text-align:center;padding:18px 0 0;}
+  footer a{color:var(--brand);text-decoration:none;}
+
+  @media (max-width:520px){
+    header.hero h1{font-size:21px;}
+    .card{padding:15px 14px;}
+    .topnav .brandtag{width:100%;margin-bottom:4px;}
+  }
+  @media print{
+    body{background:#fff;}
+    .langbar,.chips,.topnav a{display:none;}
+    section.pane{display:block!important;page-break-after:always;}
+    .card{break-inside:avoid;border-color:#ccc;}
+    header.hero{background:#2b6cf6!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topnav">
+    <span class="brandtag">拼图匠 GridLab</span>
+    <a href="支持页面_多语言.html" class="current">应用支持 Support</a>
+    <a href="隐私政策_多语言.html">隐私政策 Privacy</a>
+    <a href="mailto:developer2021@qq.com">联系邮箱</a>
+  </div>
+
+  <header class="hero">
+    <h1 data-i18n="heroTitle">拼图匠 GridLab · 应用支持</h1>
+    <p data-i18n="heroSub">切图 · 拼接 · 模板拼贴 · 水印，照片全程在设备本地处理</p>
+    <div class="meta">
+      <span data-i18n="mVersion">版本 1.0</span>
+      <span data-i18n="mPlatform">iOS / iPadOS</span>
+      <span data-i18n="mUpdated">最近更新：2026 年 12 月 3 日</span>
+    </div>
+  </header>
+
+  <div class="langbar">
+    <label for="langSelect" data-i18n="langLabel">选择语言：</label>
+    <select id="langSelect">
+      
+      <option value="en">English</option>
+      <option value="de">Deutsch</option>
+      <option value="fr">Français</option>
+      <option value="ja">日本語</option>
+      <option value="ko">한국어</option>
+      <option value="es">Español</option>
+      <option value="pt-BR">Português (Brasil)</option>
+      <option value="ru">Русский</option>
+	  <option value="zh-Hans">简体中文</option>
+	  <option value="zh-Hant">繁體中文</option>
+    </select>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <!-- ========== 简体中文 ========== -->
+  <section class="pane" data-lang="zh-Hans">
+    <div class="card">
+      <h2>联系我们</h2>
+      <p>遇到问题、有功能建议，或者需要恢复购买的帮助，都可以发邮件给我们。我们通常在 1–2 个工作日内回复。</p>
+      <p><b>支持邮箱：</b><br><a class="mailbox" href="mailto:developer2021@qq.com">developer2021@qq.com</a></p>
+      <h3>发邮件时请附上这些信息，能帮我们更快定位问题</h3>
+      <ul>
+        <li>设备型号（例如 iPhone 15 Pro、iPad Air 第五代）</li>
+        <li>iOS / iPadOS 版本号</li>
+        <li>App 版本号（设置 → 关于 → 版本号）</li>
+        <li>问题发生的步骤，以及截图或录屏</li>
+        <li>如果是购买相关问题，请附上 App Store 的订单截图或收据</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>常见问题</h2>
+      <div class="qa"><b>Q：我的照片会被上传到服务器吗？</b><span>A：不会。切图、拼接、加滤镜、加水印全部在你的设备本地完成，照片和视频永远不会离开你的手机或平板。应用里也没有任何广告或数据统计组件。</span></div>
+      <div class="qa"><b>Q：免费版能用哪些功能？</b><span>A：3×3 九宫格切图永久免费、不限次数，导出不带水印。其他平台预设、自定义宫格、长图拼接、前后对比、九宫格拼贴、全部模板和水印功能属于 Pro。</span></div>
+      <div class="qa"><b>Q：Pro 是订阅吗？会自动扣费吗？</b><span>A：不是订阅。Pro 是一次性买断，付款后永久使用，不会有周期性的自动续费，也没有隐藏费用。</span></div>
+      <div class="qa"><b>Q：换了新手机，Pro 还要再买一次吗？</b><span>A：不用。用同一个 Apple ID 登录新设备后，进入设置页点「恢复购买」即可。如果家里开了家人共享，也可以通过家人共享使用。</span></div>
+      <div class="qa"><b>Q：钱已经扣了，但 Pro 没有解锁？</b><span>A：先点设置页的「恢复购买」，一般就能恢复。如果还是不行，请把 App Store 的收据截图发到支持邮箱，我们会协助处理。</span></div>
+      <div class="qa"><b>Q：切好的图发到社交平台后顺序乱了？</b><span>A：导出时每张图会按 1–9 的顺序自动编号。发布时请按相册里的序号依次选择，这样拼回去就是完整的原图。</span></div>
+      <div class="qa"><b>Q：导出的图片模糊，或者被平台裁掉了边？</b><span>A：导出前 App 会根据所选平台自动做安全区内缩，提示文字或主体是否落进了平台界面遮挡的区域。建议按提示调整，并选择「原图」质量导出。</span></div>
+      <div class="qa"><b>Q：支持 iPad 吗？支持 Apple Pencil 吗？</b><span>A：都支持。iPad 上可以用分屏、多窗口，Apple Pencil 可用于微调构图，外接键盘也有快捷键。</span></div>
+      <div class="qa"><b>Q：能把我的布局分享给别人吗？</b><span>A：可以。在拼图里保存「我的布局」后，可以导出成布局文件，通过隔空投送或文件 App 分享给别人导入。</span></div>
+      <div class="qa"><b>Q：应用申请了哪些权限？</b><span>A：只申请相册权限，用于读取你要处理的照片和保存导出结果。不申请定位、通讯录、麦克风、相机等任何权限，也没有联网追踪。</span></div>
+    </div>
+
+    <div class="card">
+      <h2>购买与退款</h2>
+      <ul>
+        <li>购买由 Apple App Store 的支付系统处理，我们无法看到或保存你的支付信息。</li>
+        <li>退款请通过 Apple 官方渠道申请：reportaproblem.apple.com，或在 App Store 中点击账户头像 →「购买记录」→ 选择订单 →「报告问题」。</li>
+        <li>订阅型应用才有自动续费规则；拼图匠 Pro 为一次性买断，不存在自动扣费。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>相关链接</h2>
+      <ul>
+        <li><a href="隐私政策_多语言.html">隐私政策（多语言）</a></li>
+        <li><a href="mailto:developer2021@qq.com">发送邮件给我们</a></li>
+      </ul>
+      <p style="margin-top:8px;font-size:13.5px;color:#86868b;">感谢你的反馈。我们每一条建议都会认真看，功能改进也会写在版本更新记录里。</p>
+    </div>
+  </section>
+
+  <!-- ========== 繁體中文 ========== -->
+  <section class="pane" data-lang="zh-Hant">
+    <div class="card">
+      <h2>聯絡我們</h2>
+      <p>遇到問題、有功能建議，或需要恢復購買的協助，都可以寄信給我們。我們通常在 1–2 個工作天內回覆。</p>
+      <p><b>支援信箱：</b><br><a class="mailbox" href="mailto:developer2021@qq.com">developer2021@qq.com</a></p>
+      <h3>來信時請附上以下資訊，可加快我們處理問題的速度</h3>
+      <ul>
+        <li>裝置型號（例如 iPhone 15 Pro、iPad Air 第五代）</li>
+        <li>iOS / iPadOS 版本號</li>
+        <li>App 版本號（設定 → 關於 → 版本號）</li>
+        <li>問題發生步驟，以及截圖或螢幕錄影</li>
+        <li>若為購買相關問題，請附上 App Store 的訂單截圖或收據</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>常見問題</h2>
+      <div class="qa"><b>Q：我的照片會被上傳到伺服器嗎？</b><span>A：不會。切圖、拼接、加濾鏡、加水印全部在你的裝置本機完成，照片和影片永遠不會離開你的手機或平板。App 內也沒有任何廣告或數據統計元件。</span></div>
+      <div class="qa"><b>Q：免費版能使用哪些功能？</b><span>A：3×3 九宮格切圖永久免費、不限次數，匯出不含浮水印。其他平台預設、自訂宮格、長圖拼接、前後對比、九宮格拼貼、全部模板與浮水印功能屬於 Pro。</span></div>
+      <div class="qa"><b>Q：Pro 是訂閱制嗎？會自動扣款嗎？</b><span>A：不是。Pro 為一次買斷，付款後永久使用，不會有週期性自動續約，也沒有隱藏費用。</span></div>
+      <div class="qa"><b>Q：換新手機，Pro 要再買一次嗎？</b><span>A：不用。用同一個 Apple ID 登入新裝置後，進入設定頁點「恢復購買」即可。若已開啟家人共享，也可透過家人共享使用。</span></div>
+      <div class="qa"><b>Q：已扣款但 Pro 沒有解鎖？</b><span>A：請先點設定頁的「恢復購買」，通常即可恢復。若仍失敗，請將 App Store 收據截圖寄至支援信箱，我們會協助處理。</span></div>
+      <div class="qa"><b>Q：切好的圖發到社群平台後順序亂了？</b><span>A：匯出時每張圖會依 1–9 自動編號。發布時請依相簿中的序號依序選取，拼回來就是完整原圖。</span></div>
+      <div class="qa"><b>Q：匯出的圖片模糊，或被平台裁切？</b><span>A：匯出前 App 會依選定的平台自動做安全區內縮，並提示文字或主體是否落入平台介面遮蔽範圍。建議依提示調整，並選擇「原圖」畫質匯出。</span></div>
+      <div class="qa"><b>Q：支援 iPad 嗎？支援 Apple Pencil 嗎？</b><span>A：都支援。iPad 可使用分割畫面、多重視窗，Apple Pencil 可用於微調構圖，外接鍵盤也有快速鍵。</span></div>
+      <div class="qa"><b>Q：可以把我的版面分享給別人嗎？</b><span>A：可以。在拼圖中儲存「我的版面」後，可匯出為版面檔案，透過 AirDrop 或「檔案」App 分享給他人匯入。</span></div>
+      <div class="qa"><b>Q：App 會要求哪些權限？</b><span>A：僅要求相簿權限，用於讀取你要處理的照片並儲存匯出結果。不要求定位、通訊錄、麥克風、相機等任何權限，也沒有聯網追蹤。</span></div>
+    </div>
+    <div class="card">
+      <h2>購買與退款</h2>
+      <ul>
+        <li>購買由 Apple App Store 的付款系統處理，我們無法看見或儲存你的付款資訊。</li>
+        <li>退款請透過 Apple 官方管道申請：reportaproblem.apple.com，或在 App Store 點帳號頭像 →「購買記錄」→ 選取訂單 →「回報問題」。</li>
+        <li>只有訂閱型 App 才有自動續約規則；拼圖匠 Pro 為一次買斷，不存在自動扣款。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>相關連結</h2>
+      <ul>
+        <li><a href="隐私政策_多语言.html">隱私政策（多語言）</a></li>
+        <li><a href="mailto:developer2021@qq.com">寄信給我們</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== English ========== -->
+  <section class="pane" data-lang="en">
+    <div class="card">
+      <h2>Contact Us</h2>
+      <p>If you run into a problem, have a feature request, or need help restoring a purchase, send us an email. We usually reply within 1–2 business days.</p>
+      <p><b>Support email:</b><br><a class="mailbox" href="mailto:developer2021@qq.com">developer2021@qq.com</a></p>
+      <h3>Please include the following so we can help you faster</h3>
+      <ul>
+        <li>Device model (e.g. iPhone 15 Pro, iPad Air 5th generation)</li>
+        <li>iOS / iPadOS version</li>
+        <li>App version (Settings → About → Version)</li>
+        <li>Steps to reproduce the issue, plus a screenshot or screen recording</li>
+        <li>For purchase issues, attach your App Store receipt or order screenshot</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Frequently Asked Questions</h2>
+      <div class="qa"><b>Q: Are my photos uploaded to a server?</b><span>A: No. Splitting, stitching, filters and watermarks are all processed on your device. Your photos and videos never leave your iPhone or iPad. The app also contains no ads and no analytics SDK.</span></div>
+      <div class="qa"><b>Q: What can I use for free?</b><span>A: The 3×3 grid export is free forever and unlimited, with no watermark. All other platform presets, custom grids, long screenshot stitching, before &amp; after, 9-in-1 collage, every template and watermarks are Pro features.</span></div>
+      <div class="qa"><b>Q: Is Pro a subscription? Will I be billed automatically?</b><span>A: No. Pro is a one-time purchase. You keep it forever, with no recurring billing and no hidden fees.</span></div>
+      <div class="qa"><b>Q: Do I need to buy Pro again on a new phone?</b><span>A: No. Sign in on the new device with the same Apple ID, then tap "Restore Purchases" in Settings. If Family Sharing is enabled, family members can use it too.</span></div>
+      <div class="qa"><b>Q: I was charged but Pro is not unlocked.</b><span>A: Tap "Restore Purchases" in Settings first — that fixes it in most cases. If it still fails, email us a screenshot of your App Store receipt and we will help.</span></div>
+      <div class="qa"><b>Q: The sliced photos appear out of order on social media.</b><span>A: Exported images are automatically numbered 1–9. When posting, select them in photo-library order so they reassemble into the full original image.</span></div>
+      <div class="qa"><b>Q: Exported images look blurry or get cropped by the platform.</b><span>A: Before exporting, the app applies platform-safe insets and warns you if text or key subjects fall inside the area covered by the platform UI. Follow the suggestion and export at "Original" quality.</span></div>
+      <div class="qa"><b>Q: Does it support iPad and Apple Pencil?</b><span>A: Yes to both. On iPad you get Split View, multiple windows, Apple Pencil adjustments and keyboard shortcuts.</span></div>
+      <div class="qa"><b>Q: Can I share a layout with someone else?</b><span>A: Yes. Save "My Layout" in the collage editor, export it as a layout file, and share it via AirDrop or the Files app for others to import.</span></div>
+      <div class="qa"><b>Q: What permissions does the app request?</b><span>A: Only photo library access, to read the images you want to process and to save exports. It does not request location, contacts, microphone or camera access, and has no network tracking.</span></div>
+    </div>
+    <div class="card">
+      <h2>Purchases &amp; Refunds</h2>
+      <ul>
+        <li>Purchases are handled by the Apple App Store payment system. We never see or store your payment details.</li>
+        <li>To request a refund, go to reportaproblem.apple.com, or open App Store → account avatar → Purchase History → select the order → Report a Problem.</li>
+        <li>Auto-renewal rules apply to subscriptions only. GridLab Pro is a one-time purchase with no automatic billing.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Related Links</h2>
+      <ul>
+        <li><a href="隐私政策_多语言.html">Privacy Policy (multilingual)</a></li>
+        <li><a href="mailto:developer2021@qq.com">Email us</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== Deutsch ========== -->
+  <section class="pane" data-lang="de">
+    <div class="card">
+      <h2>Kontakt</h2>
+      <p>Bei Problemen, Funktionswünschen oder Hilfe beim Wiederherstellen eines Kaufs schreiben Sie uns eine E-Mail. Wir antworten in der Regel innerhalb von 1–2 Werktagen.</p>
+      <p><b>Support-E-Mail:</b><br><a class="mailbox" href="mailto:developer2021@qq.com">developer2021@qq.com</a></p>
+      <h3>Bitte geben Sie folgende Angaben an, damit wir schneller helfen können</h3>
+      <ul>
+        <li>Gerätemodell (z. B. iPhone 15 Pro, iPad Air 5. Generation)</li>
+        <li>iOS- / iPadOS-Version</li>
+        <li>App-Version (Einstellungen → Über → Version)</li>
+        <li>Schritte zur Reproduktion des Problems sowie Screenshot oder Bildschirmaufnahme</li>
+        <li>Bei Kaufproblemen bitte den App-Store-Beleg oder einen Screenshot der Bestellung anhängen</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Häufig gestellte Fragen</h2>
+      <div class="qa"><b>F: Werden meine Fotos auf einen Server hochgeladen?</b><span>A: Nein. Teilen, Zusammenfügen, Filter und Wasserzeichen werden vollständig auf Ihrem Gerät verarbeitet. Fotos und Videos verlassen Ihr iPhone oder iPad niemals. Die App enthält weder Werbung noch Analytics-SDKs.</span></div>
+      <div class="qa"><b>F: Was ist kostenlos nutzbar?</b><span>A: Der Export der 3×3-Rasteraufteilung ist dauerhaft kostenlos und unbegrenzt, ohne Wasserzeichen. Alle anderen Plattform-Vorgaben, benutzerdefinierte Raster, das Zusammenfügen langer Screenshots, Vorher-/Nachher-Vergleiche, 9-in-1-Collagen, sämtliche Vorlagen und Wasserzeichen sind Pro-Funktionen.</span></div>
+      <div class="qa"><b>F: Ist Pro ein Abo? Wird automatisch abgebucht?</b><span>A: Nein. Pro ist ein einmaliger Kauf, dauerhaft nutzbar, ohne wiederkehrende Abbuchung und ohne versteckte Kosten.</span></div>
+      <div class="qa"><b>F: Muss ich Pro auf einem neuen iPhone erneut kaufen?</b><span>A: Nein. Melden Sie sich auf dem neuen Gerät mit derselben Apple-ID an und tippen Sie in den Einstellungen auf „Kauf wiederherstellen“. Bei aktivierter Familienfreigabe kann es auch von Familienmitgliedern genutzt werden.</span></div>
+      <div class="qa"><b>F: Ich wurde belastet, aber Pro ist nicht freigeschaltet.</b><span>A: Tippen Sie zuerst auf „Kauf wiederherstellen“ in den Einstellungen – das löst das Problem meistens. Falls es weiterhin nicht klappt, senden Sie uns einen Screenshot Ihres App-Store-Belegs.</span></div>
+      <div class="qa"><b>F: Die geteilten Bilder erscheinen in falscher Reihenfolge.</b><span>A: Exportierte Bilder werden automatisch von 1–9 nummeriert. Wählen Sie sie beim Posten in der Reihenfolge der Fotomediathek, damit sie wieder zum vollständigen Original zusammengesetzt werden.</span></div>
+      <div class="qa"><b>F: Exportierte Bilder sind unscharf oder werden von der Plattform beschnitten.</b><span>A: Vor dem Export legt die App plattformspezifische Sicherheitsabstände an und warnt, wenn Text oder Hauptmotive im von der Plattform-Oberfläche überdeckten Bereich liegen. Folgen Sie dem Hinweis und exportieren Sie in „Original“-Qualität.</span></div>
+      <div class="qa"><b>F: Werden iPad und Apple Pencil unterstützt?</b><span>A: Ja, beides. Auf dem iPad stehen Split View, mehrere Fenster, Apple-Pencil-Feinjustierung und Tastaturkurzbefehle zur Verfügung.</span></div>
+      <div class="qa"><b>F: Kann ich ein Layout mit anderen teilen?</b><span>A: Ja. Speichern Sie „Mein Layout“ im Collage-Editor, exportieren Sie es als Layoutdatei und teilen Sie es per AirDrop oder über die Dateien-App.</span></div>
+      <div class="qa"><b>F: Welche Berechtigungen werden abgefragt?</b><span>A: Nur der Zugriff auf die Fotomediathek, um Bilder zu lesen und Exporte zu speichern. Standort, Kontakte, Mikrofon und Kamera werden nicht abgefragt, und es gibt kein Netzwerk-Tracking.</span></div>
+    </div>
+    <div class="card">
+      <h2>Käufe &amp; Erstattungen</h2>
+      <ul>
+        <li>Käufe werden über das Bezahlsystem des App Store abgewickelt. Wir sehen und speichern keine Zahlungsdaten.</li>
+        <li>Erstattungen beantragen Sie unter reportaproblem.apple.com oder in der App Store App über Konto → Kaufhistorie → Bestellung auswählen → Problem melden.</li>
+        <li>Regeln zur automatischen Verlängerung betreffen nur Abos. GridLab Pro ist ein einmaliger Kauf ohne automatische Abbuchung.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Weitere Links</h2>
+      <ul>
+        <li><a href="隐私政策_多语言.html">Datenschutzerklärung (mehrsprachig)</a></li>
+        <li><a href="mailto:developer2021@qq.com">E-Mail senden</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== Français ========== -->
+  <section class="pane" data-lang="fr">
+    <div class="card">
+      <h2>Nous contacter</h2>
+      <p>Pour signaler un problème, proposer une fonctionnalité ou obtenir de l'aide sur la restauration d'un achat, écrivez-nous. Nous répondons généralement sous 1 à 2 jours ouvrés.</p>
+      <p><b>E-mail d'assistance :</b><br><a class="mailbox" href="mailto:developer2021@qq.com">developer2021@qq.com</a></p>
+      <h3>Merci d'inclure ces informations pour un traitement plus rapide</h3>
+      <ul>
+        <li>Modèle de l'appareil (ex. iPhone 15 Pro, iPad Air 5e génération)</li>
+        <li>Version d'iOS / iPadOS</li>
+        <li>Version de l'app (Réglages → À propos → Version)</li>
+        <li>Étapes de reproduction du problème, ainsi qu'une capture d'écran ou un enregistrement</li>
+        <li>Pour un achat, joignez le reçu App Store ou une capture de la commande</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Foire aux questions</h2>
+      <div class="qa"><b>Q : Mes photos sont-elles envoyées sur un serveur ?</b><span>A : Non. La découpe, l'assemblage, les filtres et les filigranes sont traités localement sur votre appareil. Vos photos et vidéos ne quittent jamais votre iPhone ou iPad. L'app ne contient ni publicité ni SDK d'analyse.</span></div>
+      <div class="qa"><b>Q : Que puis-je utiliser gratuitement ?</b><span>A : L'export de la grille 3×3 est gratuit et illimité, sans filigrane. Tous les autres réglages par plateforme, les grilles personnalisées, l'assemblage de longues captures, les comparaisons Avant/Après, le collage 9-en-1, la totalité des modèles et les filigranes sont réservés à Pro.</span></div>
+      <div class="qa"><b>Q : Pro est-il un abonnement ?</b><span>A : Non. Pro est un achat unique, définitif, sans renouvellement automatique et sans frais cachés.</span></div>
+      <div class="qa"><b>Q : Dois-je racheter Pro sur un nouvel iPhone ?</b><span>A : Non. Connectez-vous sur le nouvel appareil avec le même Apple ID, puis touchez « Rétablir les achats » dans Réglages. Avec le Partage familial, vos proches peuvent aussi l'utiliser.</span></div>
+      <div class="qa"><b>Q : J'ai été facturé mais Pro n'est pas activé.</b><span>A : Commencez par « Rétablir les achats » dans Réglages : cela suffit dans la plupart des cas. Si cela échoue, envoyez-nous une capture de votre reçu App Store.</span></div>
+      <div class="qa"><b>Q : Les photos découpées s'affichent dans le désordre sur les réseaux.</b><span>A : Les images exportées sont numérotées de 1 à 9. Lors de la publication, sélectionnez-les dans l'ordre de la photothèque pour reconstituer l'image d'origine.</span></div>
+      <div class="qa"><b>Q : Les images exportées sont floues ou recadrées par la plateforme.</b><span>A : Avant l'export, l'app applique des marges de sécurité propres à chaque plateforme et vous avertit si du texte ou des éléments importants se trouvent dans la zone masquée par l'interface. Suivez la recommandation et exportez en qualité « Originale ».</span></div>
+      <div class="qa"><b>Q : L'app fonctionne-t-elle sur iPad et avec Apple Pencil ?</b><span>A : Oui. Sur iPad : vue partagée, plusieurs fenêtres, réglages au Apple Pencil et raccourcis clavier.</span></div>
+      <div class="qa"><b>Q : Puis-je partager une mise en page ?</b><span>A : Oui. Enregistrez « Ma mise en page » dans l'éditeur de collage, exportez-la sous forme de fichier et partagez-la via AirDrop ou l'app Fichiers.</span></div>
+      <div class="qa"><b>Q : Quelles autorisations l'app demande-t-elle ?</b><span>A : Seulement l'accès à la photothèque, pour lire les photos à traiter et enregistrer les exportations. Aucun accès à la localisation, aux contacts, au microphone ou à l'appareil photo, et aucun suivi réseau.</span></div>
+    </div>
+    <div class="card">
+      <h2>Achats et remboursements</h2>
+      <ul>
+        <li>Les achats sont gérés par le système de paiement de l'App Store. Nous ne voyons ni ne stockons vos coordonnées bancaires.</li>
+        <li>Pour demander un remboursement : reportaproblem.apple.com, ou App Store → avatar du compte → Historique des achats → sélectionner la commande → Signaler un problème.</li>
+        <li>Les règles de renouvellement automatique concernent uniquement les abonnements. GridLab Pro est un achat unique, sans facturation automatique.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Liens utiles</h2>
+      <ul>
+        <li><a href="隐私政策_多语言.html">Politique de confidentialité (multilingue)</a></li>
+        <li><a href="mailto:developer2021@qq.com">Nous écrire</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== 日本語 ========== -->
+  <section class="pane" data-lang="ja">
+    <div class="card">
+      <h2>お問い合わせ</h2>
+      <p>不具合の報告、ご要望、購入の復元に関するご相談などは、メールでお送りください。通常 1～2 営業日以内に返信いたします。</p>
+      <p><b>サポート用メール：</b><br><a class="mailbox" href="mailto:developer2021@qq.com">developer2021@qq.com</a></p>
+      <h3>以下の情報をお書き添えいただくと、対応が早くなります</h3>
+      <ul>
+        <li>端末機種（例：iPhone 15 Pro、iPad Air 第5世代）</li>
+        <li>iOS / iPadOS のバージョン</li>
+        <li>アプリのバージョン（設定 → このアプリについて → バージョン）</li>
+        <li>問題が発生する手順と、スクリーンショットまたは録画</li>
+        <li>購入に関するお問い合わせは、App Store の注文画面のスクショまたは領収書を添付してください</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>よくあるご質問</h2>
+      <div class="qa"><b>Q：写真はサーバーにアップロードされますか？</b><span>A：されません。分割・結合・フィルター・透かしの処理はすべて端末内で行われ、写真や動画がiPhoneやiPadの外に送信されることはありません。広告や解析用SDKも一切組み込んでいません。</span></div>
+      <div class="qa"><b>Q：無料で使える機能は？</b><span>A：3×3のグリッド書き出しは永久無料で回数制限もなく、透かしも入りません。その他のプラットフォーム別プリセット、カスタムグリッド、長いスクリーンショットの結合、Before/After比較、9枚コラージュ、すべてのテンプレートと透かし機能はProです。</span></div>
+      <div class="qa"><b>Q：Proはサブスクリプションですか？自動で請求されますか？</b><span>A：いいえ。Proは買い切り型で、一度の購入でずっとお使いいただけます。定期課金も隠れた費用もありません。</span></div>
+      <div class="qa"><b>Q：機種変更したら、また買い直しですか？</b><span>A：いいえ。同じApple IDで新しい端末にサインインし、設定画面の「購入を復元」をタップしてください。「ファミリー共有」をご利用なら、ご家族も使えます。</span></div>
+      <div class="qa"><b>Q：支払いは完了したのにProが解放されません。</b><span>A：まず設定画面の「購入を復元」をお試しください。多くの場合これで解決します。改善しない場合は、App Storeの領収書のスクショをメールでお送りください。</span></div>
+      <div class="qa"><b>Q：切り分けた写真をSNSに投稿すると順番がバラバラになります。</b><span>A：書き出し時に各画像は1～9で自動採番されます。投稿時は写真アプリの番号順に選ぶと、元の1枚にきれいに戻ります。</span></div>
+      <div class="qa"><b>Q：書き出した画像がぼやける／プラットフォームにトリミングされます。</b><span>A：書き出し前にプラットフォームごとの安全領域を自動で計算し、文字や主被写体がUIに隠れる位置にある場合は警告を表示します。表示に従って調整し、「オリジナル」画質で書き出してください。</span></div>
+      <div class="qa"><b>Q：iPadやApple Pencilに対応していますか？</b><span>A：どちらも対応しています。iPadではSplit View、複数ウィンドウ、Apple Pencilによる微調整、外付けキーボードのショートカットが使えます。</span></div>
+      <div class="qa"><b>Q：自分のレイアウトを他人と共有できますか？</b><span>A：可能です。コラージュ画面で「マイレイアウト」として保存し、レイアウトファイルを書き出して、AirDropまたは「ファイル」アプリで共有できます。</span></div>
+      <div class="qa"><b>Q：アプリが要求する権限は？</b><span>A：写真へのアクセスのみです。処理したい写真を読み取り、結果を保存するために使います。位置情報・連絡先・マイク・カメラの権限は要求せず、ネットワーク経由のトラッキングもありません。</span></div>
+    </div>
+    <div class="card">
+      <h2>ご購入・返金について</h2>
+      <ul>
+        <li>お支払いはApple App Storeの決済システムで処理されます。お支払い情報は当方では確認も保存もできません。</li>
+        <li>返金はAppleの公式窓口へ：reportaproblem.apple.com、またはApp Store → アカウントアイコン → 「購入履歴」→ 注文を選択 →「問題を報告」。</li>
+        <li>自動更新の規則はサブスクリプションにのみ適用されます。GridLab Proは買い切りのため自動請求は発生しません。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>関連リンク</h2>
+      <ul>
+        <li><a href="隐私政策_多语言.html">プライバシーポリシー（多言語）</a></li>
+        <li><a href="mailto:developer2021@qq.com">メールを送る</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== 한국어 ========== -->
+  <section class="pane" data-lang="ko">
+    <div class="card">
+      <h2>문의하기</h2>
+      <p>문제를 겪었거나 기능 제안, 구매 복원이 필요하다면 이메일로 알려주세요. 보통 영업일 기준 1~2일 이내에 답장드립니다.</p>
+      <p><b>고객지원 이메일:</b><br><a class="mailbox" href="mailto:developer2021@qq.com">developer2021@qq.com</a></p>
+      <h3>아래 정보를 함께 보내주시면 더 빨리 도와드릴 수 있습니다</h3>
+      <ul>
+        <li>기기 모델 (예: iPhone 15 Pro, iPad Air 5세대)</li>
+        <li>iOS / iPadOS 버전</li>
+        <li>앱 버전 (설정 → 정보 → 버전)</li>
+        <li>문제 발생 단계 및 스크린샷 또는 화면 녹화</li>
+        <li>결제 관련 문의는 App Store 주문 화면 캡처나 영수증을 첨부해 주세요</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>자주 묻는 질문</h2>
+      <div class="qa"><b>Q: 내 사진이 서버에 업로드되나요?</b><span>A: 아닙니다. 분할, 합치기, 필터, 워터마크는 모두 기기에서 처리되며 사진과 동영상이 iPhone이나 iPad 밖으로 전송되지 않습니다. 광고나 분석 SDK도 전혀 포함되어 있지 않습니다.</span></div>
+      <div class="qa"><b>Q: 무료로 쓸 수 있는 기능은 무엇인가요?</b><span>A: 3×3 그리드 내보내기는 영구 무료이며 횟수 제한과 워터마크가 없습니다. 그 외 모든 플랫폼 프리셋, 사용자 지정 그리드, 긴 스크린샷 합치기, 전후 비교, 9장 콜라주, 모든 템플릿과 워터마크는 Pro 기능입니다.</span></div>
+      <div class="qa"><b>Q: Pro는 구독인가요? 자동 결제되나요?</b><span>A: 아닙니다. Pro는 일회성 구매로, 한 번 결제하면 영구 이용할 수 있으며 정기 결제나 숨겨진 비용은 없습니다.</span></div>
+      <div class="qa"><b>Q: 새 휴대폰을 쓰면 Pro를 다시 사야 하나요?</b><span>A: 아니요. 새 기기에서 동일한 Apple ID로 로그인한 뒤 설정의 「구매 복원」을 누르세요. 가족 공유를 켜두셨다면 가족도 함께 쓸 수 있습니다.</span></div>
+      <div class="qa"><b>Q: 결제됐는데 Pro가 해제되지 않습니다.</b><span>A: 먼저 설정의 「구매 복원」을 눌러보세요. 대부분 이렇게 해결됩니다. 그래도 안 되면 App Store 영수증 캡처를 메일로 보내주세요.</span></div>
+      <div class="qa"><b>Q: 나눈 사진을 SNS에 올리면 순서가 섞입니다.</b><span>A: 내보낸 이미지는 1~9로 자동 번호가 붙습니다. 올릴 때 사진 앱의 번호 순서대로 선택하면 원본 한 장으로 다시 이어집니다.</span></div>
+      <div class="qa"><b>Q: 내보낸 이미지가 흐리거나 플랫폼에서 잘립니다.</b><span>A: 내보내기 전에 플랫폼별 안전 영역을 자동 계산하여, 글자나 주요 피사체가 UI에 가려지는 위치에 있으면 경고합니다. 안내에 따라 위치를 조정하고 「원본」 화질로 내보내세요.</span></div>
+      <div class="qa"><b>Q: iPad와 Apple Pencil을 지원하나요?</b><span>A: 둘 다 지원합니다. iPad에서는 분할 화면, 여러 창, Apple Pencil 미세 조정, 외장 키보드 단축키를 쓸 수 있습니다.</span></div>
+      <div class="qa"><b>Q: 내 레이아웃을 다른 사람과 공유할 수 있나요?</b><span>A: 가능합니다. 콜라주 화면에서 「내 레이아웃」으로 저장한 뒤 레이아웃 파일로 내보내고, AirDrop이나 「파일」 앱으로 공유하면 상대방이 가져올 수 있습니다.</span></div>
+      <div class="qa"><b>Q: 앱이 요구하는 권한은 무엇인가요?</b><span>A: 사진 라이브러리 접근만 요구합니다. 처리할 사진을 읽고 결과를 저장하기 위해서입니다. 위치, 연락처, 마이크, 카메라 권한은 요청하지 않으며 네트워크 추적도 없습니다.</span></div>
+    </div>
+    <div class="card">
+      <h2>구매 및 환불</h2>
+      <ul>
+        <li>구매는 Apple App Store 결제 시스템에서 처리됩니다. 결제 정보는 저희가 확인하거나 저장할 수 없습니다.</li>
+        <li>환불은 Apple 공식 경로로 신청하세요. reportaproblem.apple.com 또는 App Store → 계정 아이콘 → 「구매 내역」→ 주문 선택 → 「문제 보고」.</li>
+        <li>자동 갱신 규정은 구독에만 적용됩니다. GridLab Pro는 일회성 구매라 자동 결제가 발생하지 않습니다.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>관련 링크</h2>
+      <ul>
+        <li><a href="隐私政策_多语言.html">개인정보 처리방침 (다국어)</a></li>
+        <li><a href="mailto:developer2021@qq.com">이메일 보내기</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== Español ========== -->
+  <section class="pane" data-lang="es">
+    <div class="card">
+      <h2>Contacto</h2>
+      <p>Si tienes un problema, quieres proponer una función o necesitas ayuda para restablecer una compra, escríbenos. Respondemos normalmente en 1 o 2 días laborables.</p>
+      <p><b>Correo de soporte:</b><br><a class="mailbox" href="mailto:developer2021@qq.com">developer2021@qq.com</a></p>
+      <h3>Incluye esta información para ayudarte antes</h3>
+      <ul>
+        <li>Modelo del dispositivo (p. ej. iPhone 15 Pro, iPad Air 5.ª generación)</li>
+        <li>Versión de iOS / iPadOS</li>
+        <li>Versión de la app (Ajustes → Acerca de → Versión)</li>
+        <li>Pasos para reproducir el problema, además de una captura de pantalla o grabación</li>
+        <li>Si es una incidencia de compra, adjunta el recibo de App Store o una captura del pedido</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Preguntas frecuentes</h2>
+      <div class="qa"><b>P: ¿Se suben mis fotos a un servidor?</b><span>A: No. El dividido, la unión, los filtros y las marcas de agua se procesan en tu dispositivo. Tus fotos y vídeos nunca salen del iPhone o iPad. La app tampoco incluye publicidad ni SDK de análisis.</span></div>
+      <div class="qa"><b>P: ¿Qué puedo usar gratis?</b><span>A: La exportación de la cuadrícula 3×3 es gratuita de por vida, sin límite y sin marca de agua. El resto de ajustes por plataforma, las cuadrículas personalizadas, la unión de capturas largas, el comparador Antes/Después, el collage de 9 en 1, todas las plantillas y las marcas de agua son funciones Pro.</span></div>
+      <div class="qa"><b>P: ¿Pro es una suscripción? ¿Me cobrarán automáticamente?</b><span>A: No. Pro es un pago único, de uso permanente, sin renovación periódica ni costes ocultos.</span></div>
+      <div class="qa"><b>P: ¿Tengo que comprar Pro otra vez en un móvil nuevo?</b><span>A: No. Inicia sesión en el nuevo dispositivo con el mismo Apple ID y pulsa «Restaurar compras» en Ajustes. Si tienes activado Compartir en familia, tus familiares también pueden usarlo.</span></div>
+      <div class="qa"><b>P: Me han cobrado pero Pro no se ha activado.</b><span>A: Pulsa primero «Restaurar compras» en Ajustes: esto lo resuelve casi siempre. Si sigue fallando, envíanos una captura del recibo de App Store.</span></div>
+      <div class="qa"><b>P: Las fotos recortadas se ven desordenadas en redes sociales.</b><span>A: Las imágenes exportadas se numeran del 1 al 9 automáticamente. Al publicar, selecciónalas en el orden de la fototeca para recomponer la imagen original completa.</span></div>
+      <div class="qa"><b>P: Las imágenes exportadas se ven borrosas o la plataforma las recorta.</b><span>A: Antes de exportar, la app aplica los márgenes de seguridad de cada plataforma y te avisa si el texto o los elementos principales quedan ocultos por la interfaz. Sigue la sugerencia y exporta con calidad «Original».</span></div>
+      <div class="qa"><b>P: ¿Funciona en iPad y con Apple Pencil?</b><span>A: Sí en ambos casos. En iPad tienes vista dividida, varias ventanas, ajustes con Apple Pencil y atajos de teclado.</span></div>
+      <div class="qa"><b>P: ¿Puedo compartir una composición con otra persona?</b><span>A: Sí. Guarda «Mi diseño» en el editor de collage, expórtalo como archivo de diseño y compártelo por AirDrop o la app Archivos.</span></div>
+      <div class="qa"><b>P: ¿Qué permisos solicita la app?</b><span>A: Solo el acceso a la fototeca, para leer las fotos que quieres editar y guardar las exportaciones. No solicita ubicación, contactos, micrófono ni cámara, y no hace seguimiento por red.</span></div>
+    </div>
+    <div class="card">
+      <h2>Compras y reembolsos</h2>
+      <ul>
+        <li>Las compras se gestionan mediante el sistema de pago de App Store. No vemos ni almacenamos tus datos de pago.</li>
+        <li>Para solicitar un reembolso: reportaproblem.apple.com, o en App Store → avatar de la cuenta → Historial de compras → elegir el pedido → Informar de un problema.</li>
+        <li>Las reglas de renovación automática solo aplican a las suscripciones. GridLab Pro es un pago único sin cobro automático.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Enlaces relacionados</h2>
+      <ul>
+        <li><a href="隐私政策_多语言.html">Política de privacidad (multilingüe)</a></li>
+        <li><a href="mailto:developer2021@qq.com">Envíanos un correo</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== Português (Brasil) ========== -->
+  <section class="pane" data-lang="pt-BR">
+    <div class="card">
+      <h2>Fale conosco</h2>
+      <p>Se encontrou um problema, quer sugerir um recurso ou precisa de ajuda para restaurar uma compra, mande um e-mail. Respondemos normalmente em 1 a 2 dias úteis.</p>
+      <p><b>E-mail de suporte:</b><br><a class="mailbox" href="mailto:developer2021@qq.com">developer2021@qq.com</a></p>
+      <h3>Inclua estas informações para agilizar o atendimento</h3>
+      <ul>
+        <li>Modelo do aparelho (ex.: iPhone 15 Pro, iPad Air 5ª geração)</li>
+        <li>Versão do iOS / iPadOS</li>
+        <li>Versão do app (Ajustes → Sobre → Versão)</li>
+        <li>Passos para reproduzir o problema, além de captura de tela ou gravação</li>
+        <li>Em casos de compra, anexe o recibo da App Store ou uma captura do pedido</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Perguntas frequentes</h2>
+      <div class="qa"><b>P: Minhas fotos são enviadas para um servidor?</b><span>A: Não. O divisão, a união, os filtros e as marcas d'água são processados no seu aparelho. Suas fotos e vídeos nunca saem do iPhone ou iPad. O app também não tem anúncios nem SDK de análise.</span></div>
+      <div class="qa"><b>P: O que posso usar de graça?</b><span>A: A exportação da grade 3×3 é gratuita para sempre, sem limite e sem marca d'água. Todos os demais ajustes por plataforma, grades personalizadas, união de prints longos, comparador Antes/Depois, colagem 9-em-1, todos os modelos e marcas d'água são recursos Pro.</span></div>
+      <div class="qa"><b>P: O Pro é uma assinatura? Há cobrança automática?</b><span>A: Não. O Pro é uma compra única, de uso permanente, sem renovação periódica e sem custos ocultos.</span></div>
+      <div class="qa"><b>P: Preciso comprar o Pro de novo num celular novo?</b><span>A: Não. Entre no novo aparelho com o mesmo Apple ID e toque em "Restaurar Compras" em Ajustes. Se o Compartilhamento Familiar estiver ativo, a família também pode usar.</span></div>
+      <div class="qa"><b>P: Fui cobrado, mas o Pro não foi ativado.</b><span>A: Toque primeiro em "Restaurar Compras" em Ajustes; isso resolve na maioria dos casos. Se continuar falhando, envie uma captura do recibo da App Store por e-mail.</span></div>
+      <div class="qa"><b>P: As fotos divididas aparecem fora de ordem nas redes sociais.</b><span>A: As imagens exportadas recebem numeração automática de 1 a 9. Ao postar, escolha-as na ordem da biblioteca de fotos para remontar a imagem original completa.</span></div>
+      <div class="qa"><b>P: As imagens exportadas ficam borradas ou são cortadas pela plataforma.</b><span>A: Antes de exportar, o app aplica margens de segurança de cada plataforma e avisa se texto ou elementos principais ficarem escondidos pela interface. Siga a sugestão e exporte na qualidade "Original".</span></div>
+      <div class="qa"><b>P: Funciona no iPad e com Apple Pencil?</b><span>A: Sim, nos dois. No iPad há Visão Dividida, várias janelas, ajustes com Apple Pencil e atalhos de teclado.</span></div>
+      <div class="qa"><b>P: Posso compartilhar um layout com outra pessoa?</b><span>A: Sim. Salve "Meu Layout" no editor de colagem, exporte como arquivo de layout e compartilhe por AirDrop ou pelo app Arquivos.</span></div>
+      <div class="qa"><b>P: Quais permissões o app solicita?</b><span>A: Apenas acesso à biblioteca de fotos, para ler as imagens que você quer editar e salvar as exportações. Não pede localização, contatos, microfone nem câmera, e não faz rastreamento pela rede.</span></div>
+    </div>
+    <div class="card">
+      <h2>Compras e reembolsos</h2>
+      <ul>
+        <li>As compras são processadas pelo sistema de pagamento da App Store. Não vemos nem armazenamos seus dados de pagamento.</li>
+        <li>Para pedir reembolso: reportaproblem.apple.com, ou na App Store → avatar da conta → Histórico de Compras → escolher o pedido → Informar um Problema.</li>
+        <li>As regras de renovação automática valem apenas para assinaturas. O GridLab Pro é uma compra única, sem cobrança automática.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Links relacionados</h2>
+      <ul>
+        <li><a href="隐私政策_多语言.html">Política de Privacidade (multilíngue)</a></li>
+        <li><a href="mailto:developer2021@qq.com">Enviar e-mail</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== Русский ========== -->
+  <section class="pane" data-lang="ru">
+    <div class="card">
+      <h2>Связаться с нами</h2>
+      <p>Если возникла проблема, есть предложение по функции или нужна помощь с восстановлением покупки — напишите нам на почту. Обычно мы отвечаем в течение 1–2 рабочих дней.</p>
+      <p><b>Почта поддержки:</b><br><a class="mailbox" href="mailto:developer2021@qq.com">developer2021@qq.com</a></p>
+      <h3>Чтобы мы быстрее помогли, укажите</h3>
+      <ul>
+        <li>Модель устройства (например, iPhone 15 Pro, iPad Air 5-го поколения)</li>
+        <li>Версию iOS / iPadOS</li>
+        <li>Версию приложения (Настройки → О приложении → Версия)</li>
+        <li>Шаги, приводящие к проблеме, а также скриншот или запись экрана</li>
+        <li>По вопросам покупки приложите скриншот заказа из App Store или чек</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Часто задаваемые вопросы</h2>
+      <div class="qa"><b>В: Загружаются ли мои фото на сервер?</b><span>О: Нет. Разделение, склейка, фильтры и водяные знаки обрабатываются на вашем устройстве. Фото и видео никогда не покидают iPhone или iPad. В приложении также нет рекламы и SDK для аналитики.</span></div>
+      <div class="qa"><b>В: Что доступно бесплатно?</b><span>О: Экспорт сетки 3×3 бесплатный навсегда, без ограничений и без водяного знака. Все остальные пресеты для платформ, пользовательские сетки, склейка длинных скриншотов, сравнение До/После, коллаж 9-в-1, все шаблоны и водяные знаки — функции Pro.</span></div>
+      <div class="qa"><b>В: Pro — это подписка? Спишут ли деньги автоматически?</b><span>О: Нет. Pro покупается один раз и остается с вами навсегда: никаких регулярных списаний и скрытых платежей.</span></div>
+      <div class="qa"><b>В: Нужно ли покупать Pro заново на новом телефоне?</b><span>О: Нет. Войдите на новом устройстве с тем же Apple ID и нажмите «Восстановить покупки» в Настройках. Если включено «Семейное разделение», покупкой могут пользоваться родные.</span></div>
+      <div class="qa"><b>В: Деньги списали, но Pro не активирован.</b><span>О: Сначала нажмите «Восстановить покупки» в Настройках — в большинстве случаев этого достаточно. Если не помогло, пришлите скриншот чека из App Store на почту.</span></div>
+      <div class="qa"><b>В: Разрезанные фото в соцсетях идут не по порядку.</b><span>О: При экспорте изображения автоматически нумеруются от 1 до 9. При публикации выбирайте их в порядке номеров в Фото — тогда они сложатся в исходное изображение.</span></div>
+      <div class="qa"><b>В: Экспортированные фото размытые или обрезаются платформой.</b><span>О: Перед экспортом приложение рассчитывает защитные отступы для выбранной платформы и предупреждает, если текст или ключевые объекты попадают под интерфейс. Следуйте подсказке и экспортируйте в качестве «Оригинал».</span></div>
+      <div class="qa"><b>В: Поддерживаются ли iPad и Apple Pencil?</b><span>О: Да, и то и другое. На iPad доступны разделенный экран, несколько окон, точная правка Apple Pencil и сочетания клавиш.</span></div>
+      <div class="qa"><b>В: Можно ли поделиться своей раскладкой?</b><span>О: Да. Сохраните «Мою раскладку» в редакторе коллажа, экспортируйте её в файл и отправьте через AirDrop или приложение «Файлы».</span></div>
+      <div class="qa"><b>В: Какие разрешения запрашивает приложение?</b><span>О: Только доступ к Фото — чтобы читать выбранные снимки и сохранять результаты. Доступ к геолокации, контактам, микрофону и камере не запрашивается, сетевое отслеживание отсутствует.</span></div>
+    </div>
+    <div class="card">
+      <h2>Покупки и возврат</h2>
+      <ul>
+        <li>Покупки обрабатываются платёжной системой App Store. Мы не видим и не храним ваши платёжные данные.</li>
+        <li>Для возврата: reportaproblem.apple.com или в App Store → аватар аккаунта → «История покупок» → выбрать заказ → «Сообщить о проблеме».</li>
+        <li>Правила автопродления относятся только к подпискам. GridLab Pro — разовая покупка без автоматического списания.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Полезные ссылки</h2>
+      <ul>
+        <li><a href="GridLab-Privacy.html">Политика конфиденциальности (на разных языках)</a></li>
+        <li><a href="mailto:developer2021@qq.com">Написать нам</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 拼图匠 GridLab · <a href="mailto:developer2021@qq.com">developer2021@qq.com</a><br>
+    <span data-i18n="footNote">本页为应用支持页面，不含任何统计脚本与 Cookie。</span>
+  </footer>
+</div>
+
+<script>
+  var UI = {
+    'zh-Hans': {heroTitle:'拼图匠 GridLab · 应用支持', heroSub:'切图 · 拼接 · 模板拼贴 · 水印，照片全程在设备本地处理', mVersion:'版本 1.0', mPlatform:'iOS / iPadOS', mUpdated:'最近更新：2026 年 12 月 3 日', langLabel:'选择语言：', footNote:'本页为应用支持页面，不含任何统计脚本与 Cookie。'},
+    'zh-Hant': {heroTitle:'拼圖匠 GridLab · 應用支援', heroSub:'切圖 · 拼接 · 模板拼貼 · 浮水印，照片全程在裝置本機處理', mVersion:'版本 1.0', mPlatform:'iOS / iPadOS', mUpdated:'最近更新：2026 年 12 月 3 日', langLabel:'選擇語言：', footNote:'本頁為應用支援頁面，不含任何統計腳本與 Cookie。'},
+    'en': {heroTitle:'GridLab · App Support', heroSub:'Split · Stitch · Collage templates · Watermark — everything processed on device', mVersion:'Version 1.0', mPlatform:'iOS / iPadOS', mUpdated:'Last updated: December 3, 2026', langLabel:'Language:', footNote:'This is the app support page. It contains no analytics scripts and no cookies.'},
+    'de': {heroTitle:'GridLab · App-Support', heroSub:'Teilen · Zusammenfügen · Collage-Vorlagen · Wasserzeichen – alles lokal auf dem Gerät', mVersion:'Version 1.0', mPlatform:'iOS / iPadOS', mUpdated:'Zuletzt aktualisiert: 3. Dezember 2026', langLabel:'Sprache:', footNote:'Dies ist die Support-Seite der App. Sie enthält keine Analyse-Skripte und keine Cookies.'},
+    'fr': {heroTitle:'GridLab · Support de l’app', heroSub:'Diviser · Assembler · Modèles de collage · Filigrane — tout est traité sur l’appareil', mVersion:'Version 1.0', mPlatform:'iOS / iPadOS', mUpdated:'Mis à jour le 3 décembre 2026', langLabel:'Langue :', footNote:'Cette page d’assistance ne contient aucun script d’analyse et aucun cookie.'},
+    'ja': {heroTitle:'GridLab · アプリサポート', heroSub:'分割 · 結合 · コラージュテンプレート · 透かし — すべて端末内で処理', mVersion:'バージョン 1.0', mPlatform:'iOS / iPadOS', mUpdated:'最終更新：2026年12月3日', langLabel:'言語：', footNote:'このページはアプリのサポートページです。解析用スクリプトやCookieは使用していません。'},
+    'ko': {heroTitle:'GridLab · 앱 지원', heroSub:'분할 · 합치기 · 콜라주 템플릿 · 워터마크 — 모든 처리는 기기에서', mVersion:'버전 1.0', mPlatform:'iOS / iPadOS', mUpdated:'최근 업데이트: 2026년 12월 3일', langLabel:'언어:', footNote:'이 페이지는 앱 지원 페이지이며 분석 스크립트와 쿠키를 사용하지 않습니다.'},
+    'es': {heroTitle:'GridLab · Soporte de la app', heroSub:'Dividir · Unir · Plantillas de collage · Marca de agua: todo se procesa en el dispositivo', mVersion:'Versión 1.0', mPlatform:'iOS / iPadOS', mUpdated:'Actualizado el 3 de diciembre de 2026', langLabel:'Idioma:', footNote:'Esta es la página de soporte de la app. No contiene scripts de análisis ni cookies.'},
+    'pt-BR': {heroTitle:'GridLab · Suporte do app', heroSub:'Dividir · Unir · Modelos de colagem · Marca d’água — tudo processado no aparelho', mVersion:'Versão 1.0', mPlatform:'iOS / iPadOS', mUpdated:'Atualizado em 3 de dezembro de 2026', langLabel:'Idioma:', footNote:'Esta é a página de suporte do app. Não contém scripts de análise nem cookies.'},
+    'ru': {heroTitle:'GridLab · Поддержка приложения', heroSub:'Разделение · Склейка · Шаблоны коллажа · Водяной знак — всё на устройстве', mVersion:'Версия 1.0', mPlatform:'iOS / iPadOS', mUpdated:'Обновлено: 3 декабря 2026 г.', langLabel:'Язык:', footNote:'Это страница поддержки приложения. Она не содержит аналитических скриптов и файлов cookie.'}
+  };
+
+  var LABELS = [
+    ['en','English'],['de','Deutsch'],
+    ['fr','Français'],['ja','日本語'],['ko','한국어'],['es','Español'],
+    ['pt-BR','Português'],['ru','Русский'],['zh-Hans','简体中文'],['zh-Hant','繁體中文']
+  ];
+
+  function setLang(lang){
+    if(!UI[lang]) lang = 'en';
+    document.documentElement.lang = lang;
+    document.querySelectorAll('section.pane').forEach(function(p){
+      p.classList.toggle('active', p.getAttribute('data-lang') === lang);
+    });
+    Object.keys(UI[lang]).forEach(function(k){
+      document.querySelectorAll('[data-i18n="'+k+'"]').forEach(function(el){
+        el.textContent = UI[lang][k];
+      });
+    });
+    document.querySelectorAll('#chips button').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+    });
+    var sel = document.getElementById('langSelect');
+    if(sel.value !== lang) sel.value = lang;
+    try{ localStorage.setItem('gridlab_support_lang', lang); }catch(e){}
+  }
+
+  function init(){
+    var chips = document.getElementById('chips');
+    LABELS.forEach(function(p){
+      var b = document.createElement('button');
+      b.textContent = p[1];
+      b.setAttribute('data-lang', p[0]);
+      b.onclick = function(){ setLang(p[0]); };
+      chips.appendChild(b);
+    });
+    var sel = document.getElementById('langSelect');
+    sel.onchange = function(){ setLang(sel.value); };
+
+    var start = 'en';
+    try{ start = localStorage.getItem('gridlab_support_lang') || navigator.language || 'en'; }catch(e){}
+    start = start.replace('_','-');
+    if(!UI[start]) start = start.split('-')[0];
+    if(!UI[start]) start = 'en';
+    setLang(start);
+  }
+  init();
+</script>
+</body>
+</html>

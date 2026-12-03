@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GridLab / 拼图匠 — 隐私政策 Privacy Policy</title>
+<style>
+  :root{
+    --bg:#f5f6f8;
+    --card:#ffffff;
+    --ink:#1c1d1f;
+    --muted:#6b7078;
+    --line:#e6e8ec;
+    --brand:#2b6ef2;
+    --brand-soft:#eaf1ff;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro SC","PingFang SC","Hiragino Sans","Noto Sans CJK SC","Microsoft YaHei","Malgun Gothic","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.75;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:24px 16px 64px;}
+  header.top{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:22px 20px;
+    box-shadow:0 1px 3px rgba(0,0,0,.06);
+    margin-bottom:16px;
+  }
+  header.top h1{
+    margin:0 0 6px;
+    font-size:20px;
+    font-weight:700;
+    letter-spacing:.2px;
+  }
+  header.top p{
+    margin:0;
+    color:var(--muted);
+    font-size:13px;
+  }
+  .meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 18px;
+    margin-top:12px;
+    font-size:12px;
+    color:var(--muted);
+  }
+  .meta span b{color:var(--ink);font-weight:600;}
+
+  /* 语言切换器 */
+  .langbar{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:10px 12px;
+    margin-bottom:16px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .langbar .label{
+    font-size:12px;
+    color:var(--muted);
+    margin-right:2px;
+    white-space:nowrap;
+  }
+  .langbar select{
+    appearance:none;
+    -webkit-appearance:none;
+    border:1px solid var(--line);
+    background:var(--brand-soft);
+    color:var(--brand);
+    font-size:14px;
+    font-weight:600;
+    padding:7px 30px 7px 12px;
+    border-radius:10px;
+    cursor:pointer;
+    outline:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path fill='%232b6ef2' d='M3 4.5l3 3 3-3z'/></svg>");
+    background-repeat:no-repeat;
+    background-position:right 9px center;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .chips button{
+    border:1px solid var(--line);
+    background:#fff;
+    color:var(--muted);
+    font-size:12px;
+    padding:5px 9px;
+    border-radius:8px;
+    cursor:pointer;
+    line-height:1.4;
+    transition:.15s;
+  }
+  .chips button:hover{border-color:var(--brand);color:var(--brand);}
+  .chips button.active{
+    background:var(--brand);
+    border-color:var(--brand);
+    color:#fff;
+    font-weight:600;
+  }
+
+  /* 正文卡片 */
+  .doc{
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:0 1px 3px rgba(0,0,0,.06);
+    padding:26px 22px;
+  }
+  .pane{display:none;}
+  .pane.active{display:block;animation:fade .2s ease;}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .pane h2{
+    font-size:18px;
+    margin:0 0 10px;
+    padding-bottom:8px;
+    border-bottom:1px solid var(--line);
+  }
+  .pane h3{
+    font-size:15px;
+    margin:18px 0 6px;
+    color:var(--ink);
+  }
+  .pane p{margin:0 0 10px;color:#333;}
+  .pane ol,.pane ul{margin:0 0 12px;padding-left:22px;}
+  .pane li{margin-bottom:8px;}
+  .updated{
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:16px;
+  }
+  .contact{
+    background:var(--brand-soft);
+    border-left:3px solid var(--brand);
+    padding:10px 12px;
+    border-radius:8px;
+    font-size:14px;
+    margin-top:14px;
+  }
+  .highlight{
+    background:#fff8e6;
+    border:1px solid #f2e2b8;
+    border-radius:8px;
+    padding:10px 12px;
+    font-size:14px;
+    margin:10px 0 14px;
+  }
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+    margin-top:18px;
+    line-height:1.9;
+  }
+  .tools{
+    display:flex;
+    gap:8px;
+    justify-content:flex-end;
+    margin-bottom:10px;
+  }
+  .tools button{
+    border:1px solid var(--line);
+    background:#fff;
+    color:var(--muted);
+    font-size:12px;
+    padding:5px 10px;
+    border-radius:8px;
+    cursor:pointer;
+  }
+  .tools button:hover{border-color:var(--brand);color:var(--brand);}
+
+  @media (max-width:520px){
+    body{font-size:15px;}
+    .wrap{padding:14px 10px 40px;}
+    .doc{padding:18px 14px;}
+    .chips{display:none;}
+  }
+  @media print{
+    .langbar,.tools{display:none;}
+    body{background:#fff;}
+    .pane{display:block !important;page-break-before:always;}
+    .doc{box-shadow:none;padding:0;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>拼图匠 / GridLab — 隐私政策</h1>
+    <p>本页为「拼图匠（简体中文名）／GridLab（英语及其他语言品牌名）」在 Apple App Store 上架所使用的隐私政策全文，可通过下方语言选择器切换。</p>
+    <div class="meta">
+      <span><b>应用名称：</b>拼图匠 / GridLab</span>
+      <span><b>适用平台：</b>iOS / iPadOS</span>
+      <span><b>联系邮箱：</b>developer2021@qq.com</span>
+    </div>
+  </header>
+
+  <div class="langbar">
+    <span class="label">选择语言 / Language :</span>
+    <select id="langSelect" aria-label="选择语言">
+      
+      <option value="en">English</option>
+      <option value="de">Deutsch</option>
+      <option value="fr">Français</option>
+      <option value="ja">日本語</option>
+      <option value="ko">한국어</option>
+      <option value="es">Español</option>
+      <option value="pt-BR">Português (Brasil)</option>
+      <option value="ru">Русский</option>
+	  <option value="zh-Hans">简体中文</option>
+	  <option value="zh-Hant">繁體中文</option>
+    </select>
+    <div class="chips" id="chips">
+      
+      <button data-lang="en" class="active">EN</button>
+      <button data-lang="de">DE</button>
+      <button data-lang="fr">FR</button>
+      <button data-lang="ja">JP</button>
+      <button data-lang="ko">KR</button>
+      <button data-lang="es">ES</button>
+      <button data-lang="pt-BR">PT-BR</button>
+      <button data-lang="ru">RU</button>
+	  <button data-lang="zh-Hans">简体</button>
+	  <button data-lang="zh-Hant">繁體</button>
+    </div>
+  </div>
+
+  <div class="tools">
+    <button onclick="window.print()">打印 / Print</button>
+  </div>
+
+  <div class="doc">
+
+    <!-- 简体中文 -->
+    <section class="pane active" data-lang="zh-Hans" lang="zh-CN">
+      <h2>隐私政策</h2>
+      <p class="updated">最近更新日期：2026 年 12 月 3 日　|　生效日期：自发布之日起</p>
+      <p>本隐私政策说明「拼图匠」（以下称"本应用"）如何处理您的信息。我们深知照片与个人数据的敏感性，因此从产品设计之初就遵循「数据不出设备」的原则。</p>
+      <div class="highlight"><b>核心承诺：</b>本应用不联网、不注册、不上传。您的照片、截图以及所有编辑结果，全程仅在您的设备本地处理，永远不会离开您的设备。</div>
+      <h3>一、我们收集哪些数据</h3>
+      <ol>
+        <li><b>个人信息：不收集。</b>我们不收集您的姓名、邮箱、电话号码、通讯录、精确位置、设备标识符（含 IDFA）或任何可与您身份关联的信息。</li>
+        <li><b>照片与视频：不上传。</b>您选择用于切图、拼接、加滤镜或水印的照片与截图，通过 Apple 系统框架（PhotosUI / Core Image / ImageIO）在设备本地读写与处理，不经由我们的任何服务器。</li>
+        <li><b>使用数据与诊断：不收集。</b>本应用未集成任何第三方广告、统计或崩溃收集 SDK，因此不存在使用行为记录、产品交互分析或崩溃日志上传。</li>
+        <li><b>购买记录：不由我们处理。</b>应用内购买（Pro 一次性买断）由 Apple App Store 支付系统完成，我们无法获取您的支付方式、卡号或账单信息，仅可获知购买状态以解锁对应功能。</li>
+        <li><b>免费版使用计数：仅本地。</b>为执行免费额度策略，本应用可能在设备本地（UserDefaults）记录极少量状态（例如已执行次数），该数据不会上传、不与您的身份关联，并在您删除 App 时一并清除。</li>
+      </ol>
+      <h3>二、权限使用说明</h3>
+      <ul>
+        <li><b>照片权限：</b>仅在您主动点击「选择照片」时请求，用于读取您选定的图片并将结果写回相册；拒绝授权不影响其他功能使用。</li>
+        <li><b>定位、麦克风、相机、通讯录、通知：</b>本应用不请求上述任何权限。</li>
+      </ul>
+      <h3>三、第三方服务与数据共享</h3>
+      <p>本应用不包含任何第三方广告、统计、推送或社交登录 SDK，因此不存在向第三方共享、出售或出租您数据的情形。平台预设（如 Instagram、TikTok、小红书等）仅为比例与张数参数，不涉及与上述平台的任何数据交互或账号关联。</p>
+      <h3>四、数据存储与安全</h3>
+      <p>您的所有项目数据、导出图片与设置均保存在设备本地沙盒中。我们建议您通过 iOS「设置 → Tap to iOS → iCloud → iCloud 云盘」自行决定是否开启 iCloud 同步；一旦开启，相关数据的传输与存储由 Apple iCloud 负责并适用 Apple 的隐私政策，我们无法访问该部分数据。</p>
+      <h3>五、儿童隐私</h3>
+      <p>本应用不面向 13 周岁以下儿童，不提供用户生成内容的社区、分享或社交功能，也不会基于年龄进行个性化推荐。我们不会明知地收集儿童的个人信息。</p>
+      <h3>六、您的权利</h3>
+      <p>由于我们不收集、不存储任何个人信息，因此无需为您提供数据访问、更正或删除的在线通道。您可随时通过删除本应用，清除其在本机留存的全部本地数据与设置。</p>
+      <h3>七、政策更新</h3>
+      <p>如未来本隐私政策发生实质性变更（例如新增联网功能），我们会在变更生效前于本页更新条款，并视情况在应用内显著提示。继续使用本应用即表示您同意更新后的政策。</p>
+      <h3>八、联系我们</h3>
+      <div class="contact">如对隐私政策有任何疑问、意见或投诉，请联系：<br>电子邮箱：<b>developer2021@qq.com</b><br>我们会在收到邮件后 15 个工作日内回复。</div>
+    </section>
+
+    <!-- 繁體中文 -->
+    <section class="pane" data-lang="zh-Hant" lang="zh-Hant">
+      <h2>隱私權政策</h2>
+      <p class="updated">最近更新日期：2026 年 12 月 3 日　|　生效日期：自發布之日起</p>
+      <p>本隱私權政策說明「拼圖匠」（以下稱「本應用程式」）如何處理您的資訊。我們深知照片與個人資料的敏感性，因此自產品設計之初即遵循「資料不離裝置」的原則。</p>
+      <div class="highlight"><b>核心承諾：</b>本應用程式不連網、不註冊、不上傳。您的照片、螢幕截圖以及所有編輯結果，全程僅在您的裝置本機處理，永遠不會離開您的裝置。</div>
+      <h3>一、我們蒐集哪些資料</h3>
+      <ol>
+        <li><b>個人資料：不蒐集。</b>我們不蒐集您的姓名、電子郵件、電話號碼、通訊錄、精確定位、裝置識別碼（含 IDFA）或任何可與您身分關聯的資訊。</li>
+        <li><b>照片與影片：不上傳。</b>您選擇用於切圖、拼接、加濾鏡或浮水印的照片與截圖，透過 Apple 系統框架（PhotosUI / Core Image / ImageIO）在裝置本機讀寫與處理，不經由我們的任何伺服器。</li>
+        <li><b>使用資料與診斷：不蒐集。</b>本應用程式未整合任何第三方廣告、統計或崩潰回報 SDK，因此不存在使用行為記錄、產品互動分析或崩潰日誌上傳。</li>
+        <li><b>購買紀錄：不由我們處理。</b>應用程式內購買（Pro 一次性買斷）由 Apple App Store 付款系統完成，我們無法取得您的付款方式、卡號或帳單資訊，僅可得知購買狀態以解鎖對應功能。</li>
+        <li><b>免費版使用計數：僅本機。</b>為執行免費額度策略，本應用程式可能在本機（UserDefaults）記錄極少量狀態（例如已執行次數），該資料不會上傳、不與您的身分關聯，並於您刪除 App 時一併清除。</li>
+      </ol>
+      <h3>二、權限使用說明</h3>
+      <ul>
+        <li><b>照片權限：</b>僅在您主動點選「選擇照片」時請求，用於讀取您選定的圖片並將結果寫回相簿；拒絕授權不影響其他功能使用。</li>
+        <li><b>定位、麥克風、相機、通訊錄、通知：</b>本應用程式不請求上述任何權限。</li>
+      </ul>
+      <h3>三、第三方服務與資料共享</h3>
+      <p>本應用程式不包含任何第三方廣告、統計、推播或社群登入 SDK，因此不存在向第三方共享、出售或出租您資料的情形。平台預設（如 Instagram、TikTok、小紅書等）僅為比例與張數參數，不涉及與上述平台的任何資料互動或帳號關聯。</p>
+      <h3>四、資料儲存與安全</h3>
+      <p>您的所有專案資料、匯出圖片與設定均儲存在裝置本機沙盒中。我們建議您透過 iOS「設定 → Apple 帳號 → iCloud → iCloud 雲碟」自行決定是否開啟 iCloud 同步；一旦開啟，相關資料的傳輸與儲存由 Apple iCloud 負責並適用 Apple 的隱私權政策，我們無法存取該部分資料。</p>
+      <h3>五、兒童隱私</h3>
+      <p>本應用程式不面向 13 歲以下兒童，不提供使用者生成內容的社群、分享或社交功能，也不會基於年齡進行個人化推薦。我們不會明知地蒐集兒童的個人資料。</p>
+      <h3>六、您的權利</h3>
+      <p>由於我們不蒐集、不儲存任何個人資料，因此無需為您提供資料存取、更正或刪除的線上通道。您可隨時透過刪除本應用程式，清除其在本機留存的全部本機資料與設定。</p>
+      <h3>七、政策更新</h3>
+      <p>如未來本隱私權政策發生實質性變更（例如新增連網功能），我們會在變更生效前於本頁更新條款，並視情況在應用程式內顯著提示。繼續使用本應用程式即表示您同意更新後的政策。</p>
+      <h3>八、聯絡我們</h3>
+      <div class="contact">如對隱私權政策有任何疑問、意見或投訴，請聯絡：<br>電子郵件：<b>developer2021@qq.com</b><br>我們會在收到郵件後 15 個工作天內回覆。</div>
+    </section>
+
+    <!-- English -->
+    <section class="pane" data-lang="en" lang="en">
+      <h2>Privacy Policy</h2>
+      <p class="updated">Last updated: December 3, 2026　|　Effective upon publication</p>
+      <p>This Privacy Policy explains how GridLab (the "App") handles your information. We recognize the sensitivity of photos and personal data, so the App was designed from day one around a single principle: your data never leaves your device.</p>
+      <div class="highlight"><b>Our core promise:</b> This App does not connect to the internet, requires no account, and uploads nothing. Your photos, screenshots and every editing result are processed locally on your device only, and never leave it.</div>
+      <h3>1. Data We Collect</h3>
+      <ol>
+        <li><b>Personal information: none.</b> We do not collect your name, email address, phone number, contacts, precise location, device identifiers (including IDFA), or any information that can be linked to your identity.</li>
+        <li><b>Photos and videos: never uploaded.</b> Photos and screenshots you choose for splitting, stitching, filtering or watermarking are read and written locally through Apple system frameworks (PhotosUI / Core Image / ImageIO). They are never sent to our servers.</li>
+        <li><b>Usage data and diagnostics: none.</b> The App contains no third-party advertising, analytics or crash-reporting SDK. No usage behavior is recorded, no interaction analytics are collected, and no crash logs are uploaded.</li>
+        <li><b>Purchase records: not handled by us.</b> In-App Purchases (Pro one-time unlock) are processed through the Apple App Store payment system. We cannot access your payment method, card number or billing details; we only receive the purchase status needed to unlock the corresponding features.</li>
+        <li><b>Free-tier usage counter: on-device only.</b> To enforce the free usage policy, the App may store a small amount of state on your device (for example, a usage count) in UserDefaults. This data is never uploaded, is not linked to your identity, and is removed when you delete the App.</li>
+      </ol>
+      <h3>2. Permissions</h3>
+      <ul>
+        <li><b>Photos:</b> Requested only when you tap "Choose Photo", to read the images you select and write results back to your library. Denying access does not affect other features.</li>
+        <li><b>Location, microphone, camera, contacts, notifications:</b> The App does not request any of these permissions.</li>
+      </ul>
+      <h3>3. Third-Party Services and Data Sharing</h3>
+      <p>The App contains no third-party advertising, analytics, push notification or social login SDKs. Your data is therefore never shared, sold or rented to any third party. Platform presets (such as Instagram, TikTok, RED/Xiaohongshu) are merely aspect-ratio and tile-count parameters; they involve no data exchange or account linking with those platforms.</p>
+      <h3>4. Storage and Security</h3>
+      <p>All of your project data, exported images and settings are stored in the App's local sandbox on your device. You may decide whether to enable iCloud sync in iOS Settings → Apple ID → iCloud → iCloud Drive. If enabled, transmission and storage are handled by Apple iCloud under Apple's Privacy Policy, and we cannot access that data.</p>
+      <h3>5. Children's Privacy</h3>
+      <p>The App is not directed to children under 13. It provides no user-generated-content community, sharing or social features, and does not personalize content based on age. We do not knowingly collect personal information from children.</p>
+      <h3>6. Your Rights</h3>
+      <p>Because we do not collect or store any personal information, no online channel for accessing, correcting or deleting your data is required. You can remove all locally stored data and settings at any time by deleting the App.</p>
+      <h3>7. Changes to This Policy</h3>
+      <p>If this Privacy Policy changes materially in the future (for example, if an online feature is added), we will update these terms on this page before the change takes effect and, where appropriate, display a prominent notice inside the App. Continued use of the App after changes takes effect constitutes acceptance of the updated policy.</p>
+      <h3>8. Contact Us</h3>
+      <div class="contact">For questions, feedback or complaints about this Privacy Policy, please contact us at:<br>Email: <b>developer2021@qq.com</b><br>We will respond within 15 business days.</div>
+    </section>
+
+    <!-- Deutsch -->
+    <section class="pane" data-lang="de" lang="de">
+      <h2>Datenschutzerklärung</h2>
+      <p class="updated">Zuletzt aktualisiert: 3. Dezember 2026　|　Wirksam ab Veröffentlichung</p>
+      <p>Diese Datenschutzerklärung erläutert, wie GridLab („die App“) Ihre Informationen verarbeitet. Da uns der Schutz von Fotos und personenbezogenen Daten wichtig ist, wurde die App von Beginn an nach dem Grundsatz „Daten verlassen das Gerät nicht“ entwickelt.</p>
+      <div class="highlight"><b>Unser zentrales Versprechen:</b> Diese App stellt keine Internetverbindung her, erfordert kein Konto und lädt nichts hoch. Ihre Fotos, Screenshots und alle Bearbeitungsergebnisse werden ausschließlich lokal auf Ihrem Gerät verarbeitet und verlassen es niemals.</div>
+      <h3>1. Welche Daten wir erheben</h3>
+      <ol>
+        <li><b>Personenbezogene Daten: keine.</b> Wir erheuben weder Ihren Namen, Ihre E-Mail-Adresse, Telefonnummer, Kontakte, genauen Standort oder Gerätekennungen (einschließlich IDFA) noch andere Informationen, die mit Ihrer Identität verknüpft werden können.</li>
+        <li><b>Fotos und Videos: werden nicht hochgeladen.</b> Fotos und Screenshots, die Sie zum Teilen, Zusammenfügen, Filtern oder Wasserzeichen auswählen, werden über Apple-Systemframeworks (PhotosUI / Core Image / ImageIO) lokal auf dem Gerät gelesen und geschrieben. Sie werden nie an unsere Server gesendet.</li>
+        <li><b>Nutzungsdaten und Diagnosen: keine.</b> Die App enthält keinerlei SDKs von Drittanbietern für Werbung, Analyse oder Absturzberichte. Es werden keine Nutzungsverhalten aufgezeichnet, keine Interaktionsanalysen erstellt und keine Absturzprotokolle hochgeladen.</li>
+        <li><b>Kaufhistorie: nicht durch uns verarbeitet.</b> Käufe innerhalb der App (Pro-Einmalkauf) werden über das Zahlungssystem des Apple App Store abgewickelt. Wir haben keinen Zugriff auf Ihre Zahlungsart, Kartennummer oder Rechnungsdaten; wir erhalten lediglich den Kaufstatus, um die entsprechenden Funktionen freizuschalten.</li>
+        <li><b>Zähler für die kostenlose Nutzung: nur auf dem Gerät.</b> Zur Durchsetzung der kostenlosen Nutzungsrichtlinie kann die App einen geringen Status (z. B. eine Nutzungsanzahl) lokal in UserDefaults speichern. Diese Daten werden nicht hochgeladen, nicht mit Ihrer Identität verknüpft und beim Löschen der App entfernt.</li>
+      </ol>
+      <h3>2. Hinweise zu Berechtigungen</h3>
+      <ul>
+        <li><b>Fotos:</b> Wird nur angefordert, wenn Sie auf „Foto auswählen“ tippen – zum Lesen der ausgewählten Bilder und zum Zurückschreiben der Ergebnisse in Ihre Mediathek. Eine Verweigerung beeinträchtigt andere Funktionen nicht.</li>
+        <li><b>Standort, Mikrofon, Kamera, Kontakte, Benachrichtigungen:</b> Die App fordert keine dieser Berechtigungen an.</li>
+      </ul>
+      <h3>3. Dienste Dritter und Datenweitergabe</h3>
+      <p>Die App enthält keine SDKs von Drittanbietern für Werbung, Analyse, Push-Benachrichtigungen oder Social Login. Eine Weitergabe, ein Verkauf oder eine Vermietung Ihrer Daten an Dritte findet daher nicht statt. Plattform-Vorgaben (z. B. Instagram, TikTok, RED/Xiaohongshu) sind lediglich Parameter für Seitenverhältnis und Kachelanzahl; ein Datenaustausch oder eine Kontoverknüpfung mit diesen Plattformen erfolgt nicht.</p>
+      <h3>4. Speicherung und Sicherheit</h3>
+      <p>Alle Projektdaten, exportierten Bilder und Einstellungen werden im lokalen Sandbox-Speicher Ihres Geräts abgelegt. Über iOS „Einstellungen → Apple-ID → iCloud → iCloud Drive“ können Sie selbst entscheiden, ob iCloud-Synchronisierung aktiviert wird. Ist sie aktiv, erfolgen Übertragung und Speicherung durch Apple iCloud nach Maßgabe der Datenschutzrichtlinie von Apple; wir haben auf diese Daten keinen Zugriff.</p>
+      <h3>5. Datenschutz für Kinder</h3>
+      <p>Die App richtet sich nicht an Kinder unter 13 Jahren. Sie bietet keine Community-, Freigabe- oder sozialen Funktionen für nutzergenerierte Inhalte und nimmt keine altersbasierte Personalisierung vor. Wir erheben wissentlich keine personenbezogenen Daten von Kindern.</p>
+      <h3>6. Ihre Rechte</h3>
+      <p>Da wir keine personenbezogenen Daten erheben oder speichern, ist kein Online-Weg für den Zugriff, die Berichtigung oder Löschung Ihrer Daten erforderlich. Sie können alle lokal gespeicherten Daten und Einstellungen jederzeit durch Löschen der App entfernen.</p>
+      <h3>7. Änderungen dieser Erklärung</h3>
+      <p>Ändert sich diese Datenschutzerklärung wesentlich (z. B. durch Hinzufügen einer Online-Funktion), aktualisieren wir die Bestimmungen auf dieser Seite, bevor die Änderung wirksam wird, und weisen gegebenenfalls innerhalb der App deutlich darauf hin. Die weitere Nutzung der App gilt als Zustimmung zur aktualisierten Erklärung.</p>
+      <h3>8. Kontakt</h3>
+      <div class="contact">Bei Fragen, Anmerkungen oder Beschwerden zu dieser Datenschutzerklärung kontaktieren Sie uns bitte unter:<br>E-Mail: <b>developer2021@qq.com</b><br>Wir antworten innerhalb von 15 Werktagen.</div>
+    </section>
+
+    <!-- Français -->
+    <section class="pane" data-lang="fr" lang="fr">
+      <h2>Politique de confidentialité</h2>
+      <p class="updated">Dernière mise à jour : 3 décembre 2026　|　En vigueur dès publication</p>
+      <p>La présente politique de confidentialité explique comment GridLab (« l’App ») traite vos informations. Conscients de la sensibilité des photos et des données personnelles, nous avons conçu l’App autour d’un principe unique : vos données ne quittent jamais votre appareil.</p>
+      <div class="highlight"><b>Notre engagement clé :</b> cette App ne se connecte pas à Internet, ne demande aucun compte et ne téléverse rien. Vos photos, captures d’écran et tous les résultats d’édition sont traités localement sur votre appareil et ne le quittent jamais.</div>
+      <h3>1. Données que nous collectons</h3>
+      <ol>
+        <li><b>Informations personnelles : aucune.</b> Nous ne collectons ni votre nom, adresse e-mail, numéro de téléphone, contacts, localisation précise ou identifiant d’appareil (y compris l’IDFA), ni aucune information pouvant être rattachée à votre identité.</li>
+        <li><b>Photos et vidéos : jamais téléversées.</b> Les photos et captures d’écran que vous choisissez pour le découpage, l’assemblage, les filtres ou le filigrane sont lues et enregistrées localement via les frameworks système d’Apple (PhotosUI / Core Image / ImageIO). Elles ne sont jamais envoyées vers nos serveurs.</li>
+        <li><b>Données d’utilisation et diagnostics : aucun.</b> L’App ne contient aucun SDK tiers de publicité, d’analyse ou de rapport de plantage. Aucun comportement d’utilisation n’est enregistré, aucune analyse d’interaction n’est collectée et aucun journal de plantage n’est téléversé.</li>
+        <li><b>Historique d’achat : non traité par nous.</b> Les achats intégrés (déverrouillage Pro en achat unique) sont traités par le système de paiement de l’App Store d’Apple. Nous n’avons pas accès à votre moyen de paiement, numéro de carte ou coordonnées de facturation ; nous recevons uniquement l’état de l’achat afin de déverrouiller les fonctionnalités correspondantes.</li>
+        <li><b>Compteur d’utilisation gratuit : uniquement sur l’appareil.</b> Pour appliquer la politique d’utilisation gratuite, l’App peut stocker localement un faible volume d’état (par exemple un nombre d’utilisations) dans UserDefaults. Ces données ne sont jamais téléversées, ne sont pas liées à votre identité et sont supprimées lorsque vous supprimez l’App.</li>
+      </ol>
+      <h3>2. Autorisations</h3>
+      <ul>
+        <li><b>Photos :</b> demandée uniquement lorsque vous appuyez sur « Choisir une photo », pour lire les images sélectionnées et réenregistrer les résultats dans votre photothèque. Le refus n’affecte pas les autres fonctionnalités.</li>
+        <li><b>Localisation, microphone, appareil photo, contacts, notifications :</b> l’App ne demande aucune de ces autorisations.</li>
+      </ul>
+      <h3>3. Services tiers et partage de données</h3>
+      <p>L’App ne contient aucun SDK tiers de publicité, d’analyse, de notification push ou de connexion sociale. Vos données ne sont donc jamais partagées, vendues ou louées à un tiers. Les préréglages de plateforme (tels qu’Instagram, TikTok, RED/Xiaohongshu) sont de simples paramètres de ratio et de nombre de vignettes ; ils n’impliquent aucun échange de données ni liaison de compte avec ces plateformes.</p>
+      <h3>4. Stockage et sécurité</h3>
+      <p>Toutes vos données de projet, images exportées et réglages sont conservés dans le bac à sable local de l’App sur votre appareil. Vous décidez d’activer ou non la synchronisation iCloud via « Réglages → Identifiant Apple → iCloud → iCloud Drive » d’iOS. Si elle est activée, la transmission et le stockage sont assurés par iCloud d’Apple conformément à sa politique de confidentialité, et nous ne pouvons pas accéder à ces données.</p>
+      <h3>5. Confidentialité des enfants</h3>
+      <p>L’App ne s’adresse pas aux enfants de moins de 13 ans. Elle ne propose aucune communauté, fonction de partage ou fonction sociale liée à du contenu généré par les utilisateurs, et n’effectue aucune personnalisation fondée sur l’âge. Nous ne collectons pas sciemment d’informations personnelles concernant des enfants.</p>
+      <h3>6. Vos droits</h3>
+      <p>Comme nous ne collectons ni ne stockons aucune information personnelle, aucun canal en ligne n’est nécessaire pour accéder à vos données, les corriger ou les supprimer. Vous pouvez supprimer à tout moment l’App pour effacer toutes les données locales et les réglages conservés sur l’appareil.</p>
+      <h3>7. Modifications de cette politique</h3>
+      <p>Si cette politique de confidentialité fait l’objet d’une modification substantielle (par exemple l’ajout d’une fonction en ligne), nous mettrons à jour les présentes dispositions sur cette page avant que la modification ne prenne effet et, le cas échéant, afficherons un avis bien visible dans l’App. L’utilisation continue de l’App vaut acceptation de la politique mise à jour.</p>
+      <h3>8. Nous contacter</h3>
+      <div class="contact">Pour toute question, remarque ou réclamation concernant cette politique de confidentialité, contactez-nous à l’adresse suivante :<br>E-mail : <b>developer2021@qq.com</b><br>Nous répondons dans un délai de 15 jours ouvrables.</div>
+    </section>
+
+    <!-- 日本語 -->
+    <section class="pane" data-lang="ja" lang="ja">
+      <h2>プライバシーポリシー</h2>
+      <p class="updated">最終更新日：2026 年 12 月 3 日　|　公開時に発効</p>
+      <p>本プライバシーポリシーは、GridLab（以下「本アプリ」）がお客様の情報をどのように取り扱うかを説明するものです。写真や個人データの機微性を深く理解しているため、本アプリは「データが端末の外に出ない」という単一の原則に基づいて設計されています。</p>
+      <div class="highlight"><b>基本方針：</b>本アプリはインターネットに接続せず、アカウント登録も不要で、いかなる情報もアップロードしません。お客様の写真、スクリーンショット、およびすべての編集結果は端末内でのみ処理され、端末の外に出ることはありません。</div>
+      <h3>1. 当社が取得する情報</h3>
+      <ol>
+        <li><b>個人情報：取得しません。</b>氏名、メールアドレス、電話番号、連絡先、正確な位置情報、端末識別子（IDFA を含む）、およびお客様の個人を特定できる情報は一切取得しません。</li>
+        <li><b>写真および動画：アップロードしません。</b>分割、結合、フィルター、ウォーターマークに使用する写真やスクリーンショットは、Apple のシステムフレームワーク（PhotosUI / Core Image / ImageIO）を通じて端末内で読み書き・処理されます。当社のサーバーに送信されることはありません。</li>
+        <li><b>利用状況データおよび診断情報：取得しません。</b>本アプリには第三者による広告、解析、クラッシュレポート用 SDK は組み込まれていません。そのため、利用行動の記録、操作解析、クラッシュログのアップロードは存在しません。</li>
+        <li><b>購入履歴：当社は取り扱いません。</b>アプリ内課金（Pro 買い切り）は Apple App Store の決済システムを通じて処理されます。お客様の支払方法、カード番号、請求先情報に当社がアクセスすることはなく、該当機能のロック解除に必要な購入状態のみを受け取ります。</li>
+        <li><b>無料利用回数のカウント：端末内のみ。</b>無料利用条件を適用するため、本アプリは端末内（UserDefaults）にごくわずかな状態（利用回数など）を保存することがあります。このデータはアップロードされず、お客様の個人とは紐付けられず、アプリの削除時に消去されます。</li>
+      </ol>
+      <h3>2. 権限の使用について</h3>
+      <ul>
+        <li><b>写真へのアクセス：</b>「写真を選択」をタップしたときのみ要求し、選択された画像の読み取りと結果の写真ライブラリへの書き込みに使用します。許可しない場合でも他の機能はご利用いただけます。</li>
+        <li><b>位置情報、マイク、カメラ、連絡先、通知：</b>本アプリはこれらの権限を一切要求しません。</li>
+      </ul>
+      <h3>3. 第三者サービスとデータ共有</h3>
+      <p>本アプリには第三者による広告、解析、プッシュ通知、ソーシャルログインの SDK は含まれていません。したがって、お客様のデータが第三者に共有、販売、貸与されることはありません。プラットフォームのプリセット（Instagram、TikTok、RED/小紅書など）はアスペクト比と画像枚数のパラメータにすぎず、これらのプラットフォームとのデータ通信やアカウント連携は行われません。</p>
+      <h3>4. 保存とセキュリティ</h3>
+      <p>プロジェクトデータ、書き出した画像、設定はすべて端末内のアプリサンドボックスに保存されます。iOS の「設定 → Apple ID → iCloud → iCloud ドライブ」から、iCloud 同期を利用するかどうかはお客様ご自身で判断してください。有効にした場合、通信と保存は Apple iCloud が Apple のプライバシーポリシーに従って行い、当社はそのデータにアクセスできません。</p>
+      <h3>5. 児童のプライバシー</h3>
+      <p>本アプリは 13 歳未満の児童を対象としていません。ユーザー生成コンテンツのコミュニティ、共有、ソーシャル機能は提供しておらず、年齢に基づくパーソナライズも行いません。児童の個人情報を意図的に収集することはありません。</p>
+      <h3>6. お客様の権利</h3>
+      <p>当社は個人情報を収集・保存していないため、データへのアクセス、訂正、削除のためのオンライン窓口を用意する必要はありません。アプリを削除することで、端末に保存されたすべてのデータと設定をいつでも消去できます。</p>
+      <h3>7. 本ポリシーの変更</h3>
+      <p>本プライバシーポリシーを実質的に変更する場合（オンライン機能の追加など）、変更の効力が生じる前に本ページで条項を更新し、必要に応じてアプリ内で目立つ形でお知らせします。変更後も本アプリをご利用いただいた場合、更新されたポリシーに同意したものとみなされます。</p>
+      <h3>8. お問い合わせ</h3>
+      <div class="contact">本プライバシーポリシーに関するご質問、ご意見、苦情は以下よりお寄せください。<br>メールアドレス：<b>developer2021@qq.com</b><br>問い合わせ受領後、15 営業日以内に回答いたします。</div>
+    </section>
+
+    <!-- 한국어 -->
+    <section class="pane" data-lang="ko" lang="ko">
+      <h2>개인정보 처리방침</h2>
+      <p class="updated">최종 업데이트: 2026년 12월 3일　|　게시 시 효력 발생</p>
+      <p>본 개인정보 처리방침은 GridLab(이하 "앱")이 귀하의 정보를 어떻게 처리하는지 설명합니다. 사진과 개인정보의 민감성을 고려하여, 본 앱은 "데이터는 기기를 벗어나지 않는다"는 단일 원칙을 바탕으로 설계되었습니다.</p>
+      <div class="highlight"><b>핵심 약속:</b> 본 앱은 인터넷에 연결하지 않고, 계정 등록이 필요 없으며, 어떠한 데이터도 업로드하지 않습니다. 귀하의 사진, 스크린샷 및 모든 편집 결과는 기기에서만 로컬로 처리되며 기기를 벗어나지 않습니다.</div>
+      <h3>1. 수집하는 정보</h3>
+      <ol>
+        <li><b>개인정보: 수집하지 않습니다.</b> 성명, 이메일 주소, 전화번호, 연락처, 정확한 위치, 기기 식별자(IDFA 포함) 또는 귀하의 신원과 연결될 수 있는 어떠한 정보도 수집하지 않습니다.</li>
+        <li><b>사진 및 동영상: 업로드하지 않습니다.</b> 분할, 합치기, 필터, 워터마크에 선택한 사진과 스크린샷은 Apple 시스템 프레임워크(PhotosUI / Core Image / ImageIO)를 통해 기기에서 로컬로 읽고 쓰며 처리됩니다. 당사 서버로 전송되지 않습니다.</li>
+        <li><b>사용 데이터 및 진단 정보: 수집하지 않습니다.</b> 본 앱에는 타사 광고, 분석 또는 충돌 보고 SDK가 포함되어 있지 않습니다. 따라서 사용 행위 기록, 상호작용 분석 또는 충돌 로그 업로드가 존재하지 않습니다.</li>
+        <li><b>구매 기록: 당사가 처리하지 않습니다.</b> 인앱 결제(Pro 일회성 구매)는 Apple App Store 결제 시스템을 통해 처리됩니다. 당사는 결제 수단, 카드 번호 또는 청구 정보에 접근할 수 없으며, 해당 기능 잠금 해제에 필요한 구매 상태만 수신합니다.</li>
+        <li><b>무료 사용 횟수 카운트: 기기 내부만.</b> 무료 사용 정책을 적용하기 위해 본 앱은 기기 내부(UserDefaults)에 극히 적은 상태(예: 사용 횟수)를 저장할 수 있습니다. 이 데이터는 업로드되지 않고 신원과 연결되지 않으며, 앱 삭제 시 함께 삭제됩니다.</li>
+      </ol>
+      <h3>2. 권한 사용 안내</h3>
+      <ul>
+        <li><b>사진:</b> "사진 선택"을 탭할 때만 요청되며, 선택한 이미지를 읽고 결과를 사진 보관함에 저장하는 데 사용됩니다. 권한을 거부해도 다른 기능 이용에는 영향이 없습니다.</li>
+        <li><b>위치, 마이크, 카메라, 연락처, 알림:</b> 본 앱은 이러한 권한을 일절 요청하지 않습니다.</li>
+      </ul>
+      <h3>3. 제3자 서비스 및 데이터 공유</h3>
+      <p>본 앱에는 타사 광고, 분석, 푸시 알림 또는 소셜 로그인 SDK가 포함되어 있지 않습니다. 따라서 귀하의 데이터가 제3자와 공유, 판매 또는 대여되는 일은 없습니다. 플랫폼 프리셋(Instagram, TikTok, RED/샤오홍슈 등)은 비율과 타일 수 매개변수일 뿐이며, 해당 플랫폼과의 데이터 통신이나 계정 연동은 이루어지지 않습니다.</p>
+      <h3>4. 저장 및 보안</h3>
+      <p>모든 프로젝트 데이터, 내보낸 이미지 및 설정은 기기의 앱 샌드박스에 저장됩니다. iOS "설정 → Apple ID → iCloud → iCloud 드라이브"에서 iCloud 동기화 사용 여부를 직접 결정할 수 있습니다. 활성화하면 전송 및 저장은 Apple의 개인정보 처리방침에 따라 Apple iCloud가 담당하며, 당사는 해당 데이터에 접근할 수 없습니다.</p>
+      <h3>5. 아동의 개인정보</h3>
+      <p>본 앱은 만 13세 미만 아동을 대상으로 하지 않습니다. 사용자 제작 콘텐츠 커뮤니티, 공유 또는 소셜 기능을 제공하지 않으며, 연령에 따른 맞춤형 추천도 수행하지 않습니다. 당사는 아동의 개인정보를 고의로 수집하지 않습니다.</p>
+      <h3>6. 귀하의 권리</h3>
+      <p>당사는 개인정보를 수집하거나 저장하지 않으므로, 데이터 열람, 정정 또는 삭제를 위한 온라인 채널을 별도로 마련할 필요가 없습니다. 앱을 삭제하면 기기에 남아 있는 모든 로컬 데이터와 설정을 언제든지 지울 수 있습니다.</p>
+      <h3>7. 방침 변경</h3>
+      <p>본 개인정보 처리방침이 실질적으로 변경되는 경우(예: 온라인 기능 추가), 변경 효력 발생 전에 이 페이지의 조항을 업데이트하고, 필요한 경우 앱 내에 눈에 띄게 안내합니다. 변경 후에도 앱을 계속 사용하면 업데이트된 방침에 동의한 것으로 간주됩니다.</p>
+      <h3>8. 문의하기</h3>
+      <div class="contact">본 개인정보 처리방침에 관한 문의, 의견 또는 불만은 아래로 연락해 주세요.<br>이메일: <b>developer2021@qq.com</b><br>문의 접수 후 15영업일 이내에 회신합니다.</div>
+    </section>
+
+    <!-- Español -->
+    <section class="pane" data-lang="es" lang="es">
+      <h2>Política de privacidad</h2>
+      <p class="updated">Última actualización: 3 de diciembre de 2026　|　Vigente desde su publicación</p>
+      <p>Esta Política de privacidad explica cómo GridLab («la App») trata tu información. Conscientes de la sensibilidad de las fotos y los datos personales, hemos diseñado la App en torno a un único principio: tus datos nunca salen de tu dispositivo.</p>
+      <div class="highlight"><b>Nuestro compromiso principal:</b> esta App no se conecta a Internet, no requiere cuenta y no sube nada. Tus fotos, capturas de pantalla y todos los resultados de edición se procesan localmente en tu dispositivo y nunca salen de él.</div>
+      <h3>1. Datos que recopilamos</h3>
+      <ol>
+        <li><b>Información personal: ninguna.</b> No recopilamos tu nombre, correo electrónico, número de teléfono, contactos, ubicación precisa, identificadores del dispositivo (incluido el IDFA) ni ningún dato que pueda vincularse a tu identidad.</li>
+        <li><b>Fotos y vídeos: nunca se suben.</b> Las fotos y capturas que elijas para dividir, unir, aplicar filtros o marcas de agua se leen y escriben localmente mediante los marcos del sistema de Apple (PhotosUI / Core Image / ImageIO). Nunca se envían a nuestros servidores.</li>
+        <li><b>Datos de uso y diagnóstico: ninguno.</b> La App no incluye ningún SDK de terceros para publicidad, análisis o informes de fallos. Por lo tanto, no se registran comportamientos de uso, no se recopilan análisis de interacción ni se suben registros de fallos.</li>
+        <li><b>Registro de compras: no lo gestionamos nosotros.</b> Las compras dentro de la App (desbloqueo Pro de pago único) se procesan a través del sistema de pago de la App Store de Apple. No podemos acceder a tu método de pago, número de tarjeta ni datos de facturación; solo recibimos el estado de la compra para desbloquear las funciones correspondientes.</li>
+        <li><b>Contador de uso gratuito: solo en el dispositivo.</b> Para aplicar la política de uso gratuito, la App puede almacenar localmente una cantidad mínima de estado (por ejemplo, un número de usos) en UserDefaults. Estos datos nunca se suben, no están vinculados a tu identidad y se eliminan al borrar la App.</li>
+      </ol>
+      <h3>2. Uso de permisos</h3>
+      <ul>
+        <li><b>Fotos:</b> se solicita solo cuando tocas «Elegir foto», para leer las imágenes seleccionadas y guardar los resultados en tu biblioteca. Denegar el acceso no afecta al resto de funciones.</li>
+        <li><b>Ubicación, micrófono, cámara, contactos, notificaciones:</b> la App no solicita ninguno de estos permisos.</li>
+      </ul>
+      <h3>3. Servicios de terceros y compartición de datos</h3>
+      <p>La App no contiene SDK de terceros para publicidad, análisis, notificaciones push ni inicio de sesión social. Por lo tanto, tus datos nunca se comparten, venden ni ceden a terceros. Los ajustes preestablecidos de plataforma (como Instagram, TikTok o RED/Xiaohongshu) son únicamente parámetros de relación de aspecto y número de piezas; no implican ningún intercambio de datos ni vinculación de cuenta con dichas plataformas.</p>
+      <h3>4. Almacenamiento y seguridad</h3>
+      <p>Todos los datos de tus proyectos, las imágenes exportadas y los ajustes se guardan en el almacenamiento local (sandbox) de la App en tu dispositivo. Puedes decidir si activas la sincronización con iCloud en «Ajustes → ID de Apple → iCloud → iCloud Drive» de iOS. Si la activas, la transmisión y el almacenamiento corren a cargo de Apple iCloud, conforme a su política de privacidad, y nosotros no podemos acceder a esos datos.</p>
+      <h3>5. Privacidad de los menores</h3>
+      <p>La App no está dirigida a menores de 13 años. No ofrece comunidades de contenido generado por los usuarios, funciones de uso compartido ni funciones sociales, y no realiza personalización basada en la edad. No recopilamos deliberadamente información personal de menores.</p>
+      <h3>6. Tus derechos</h3>
+      <p>Como no recopilamos ni almacenamos ninguna información personal, no es necesario disponer de un canal en línea para acceder a tus datos, corregirlos o eliminarlos. Puedes borrar en cualquier momento todos los datos y ajustes locales eliminando la App.</p>
+      <h3>7. Cambios en esta política</h3>
+      <p>Si esta Política de privacidad sufre cambios sustanciales (por ejemplo, la incorporación de una función en línea), actualizaremos estas condiciones en esta página antes de que el cambio entre en vigor y, cuando proceda, mostraremos un aviso visible dentro de la App. El uso continuado de la App tras la entrada en vigor de los cambios implica la aceptación de la política actualizada.</p>
+      <h3>8. Contáctanos</h3>
+      <div class="contact">Si tienes dudas, comentarios o reclamaciones sobre esta Política de privacidad, escríbenos a:<br>Correo electrónico: <b>developer2021@qq.com</b><br>Responderemos en un plazo de 15 días hábiles.</div>
+    </section>
+
+    <!-- Português (Brasil) -->
+    <section class="pane" data-lang="pt-BR" lang="pt-BR">
+      <h2>Política de Privacidade</h2>
+      <p class="updated">Última atualização: 3 de dezembro de 2026　|　Em vigor a partir da publicação</p>
+      <p>Esta Política de Privacidade explica como o GridLab (o "App") trata suas informações. Cientes da sensibilidade de fotos e dados pessoais, desenvolvemos o App em torno de um único princípio: seus dados nunca saem do seu dispositivo.</p>
+      <div class="highlight"><b>Nosso compromisso central:</b> este App não se conecta à internet, não exige cadastro e não faz upload de nada. Suas fotos, capturas de tela e todos os resultados de edição são processados localmente no seu dispositivo e nunca saem dele.</div>
+      <h3>1. Dados que coletamos</h3>
+      <ol>
+        <li><b>Informações pessoais: nenhuma.</b> Não coletamos seu nome, e-mail, número de telefone, contatos, localização precisa, identificadores do dispositivo (incluindo o IDFA) nem qualquer informação que possa ser vinculada à sua identidade.</li>
+        <li><b>Fotos e vídeos: nunca enviados.</b> As fotos e capturas que você escolhe para dividir, unir, aplicar filtros ou marca d'água são lidas e gravadas localmente por meio dos frameworks do sistema da Apple (PhotosUI / Core Image / ImageIO). Elas nunca são enviadas aos nossos servidores.</li>
+        <li><b>Dados de uso e diagnóstico: nenhum.</b> O App não contém nenhum SDK de terceiros para publicidade, análise ou relatório de falhas. Portanto, não há registro de comportamento de uso, coleta de análises de interação nem envio de logs de falhas.</li>
+        <li><b>Histórico de compras: não tratado por nós.</b> As compras dentro do app (desbloqueio Pro de pagamento único) são processadas pelo sistema de pagamento da App Store da Apple. Não temos acesso à sua forma de pagamento, número de cartão ou dados de cobrança; recebemos apenas o status da compra necessário para desbloquear as funcionalidades correspondentes.</li>
+        <li><b>Contador de uso gratuito: somente no dispositivo.</b> Para aplicar a política de uso gratuito, o App pode armazenar localmente uma quantidade mínima de estado (por exemplo, um número de usos) no UserDefaults. Esses dados nunca são enviados, não estão vinculados à sua identidade e são removidos quando você exclui o App.</li>
+      </ol>
+      <h3>2. Uso de permissões</h3>
+      <ul>
+        <li><b>Fotos:</b> solicitada apenas quando você toca em "Escolher foto", para ler as imagens selecionadas e gravar os resultados na sua biblioteca. Negar o acesso não afeta as demais funções.</li>
+        <li><b>Localização, microfone, câmera, contatos, notificações:</b> o App não solicita nenhuma dessas permissões.</li>
+      </ul>
+      <h3>3. Serviços de terceiros e compartilhamento de dados</h3>
+      <p>O App não contém SDKs de terceiros para publicidade, análise, notificações push ou login social. Por isso, seus dados nunca são compartilhados, vendidos ou cedidos a terceiros. Os predefinidos de plataforma (como Instagram, TikTok, RED/Xiaohongshu) são apenas parâmetros de proporção e quantidade de peças; não envolvem nenhuma troca de dados ou vinculação de conta com essas plataformas.</p>
+      <h3>4. Armazenamento e segurança</h3>
+      <p>Todos os dados dos seus projetos, as imagens exportadas e as configurações ficam armazenados no sandbox local do App no seu dispositivo. Você decide se quer ativar a sincronização pelo iCloud em "Ajustes → ID Apple → iCloud → iCloud Drive" do iOS. Se ativada, a transmissão e o armazenamento ficam a cargo do iCloud da Apple, conforme a política de privacidade da empresa, e não temos acesso a esses dados.</p>
+      <h3>5. Privacidade de crianças</h3>
+      <p>O App não se destina a crianças menores de 13 anos. Não oferece comunidade de conteúdo gerado por usuários, funções de compartilhamento ou redes sociais, nem faz personalização baseada em idade. Não coletamos intencionalmente informações pessoais de crianças.</p>
+      <h3>6. Seus direitos</h3>
+      <p>Como não coletamos nem armazenamos nenhuma informação pessoal, não é necessário oferecer um canal on-line para acessar, corrigir ou excluir seus dados. Você pode apagar todos os dados e configurações locais a qualquer momento excluindo o App.</p>
+      <h3>7. Alterações nesta política</h3>
+      <p>Se esta Política de Privacidade sofrer alterações relevantes (por exemplo, a inclusão de uma função on-line), atualizaremos estes termos nesta página antes que a alteração entre em vigor e, quando apropriado, exibiremos um aviso destacado dentro do App. O uso contínuo do App após a entrada em vigor das alterações implica a aceitação da política atualizada.</p>
+      <h3>8. Fale conosco</h3>
+      <div class="contact">Dúvidas, sugestões ou reclamações sobre esta Política de Privacidade podem ser enviadas para:<br>E-mail: <b>developer2021@qq.com</b><br>Responderemos em até 15 dias úteis.</div>
+    </section>
+
+    <!-- Русский -->
+    <section class="pane" data-lang="ru" lang="ru">
+      <h2>Политика конфиденциальности</h2>
+      <p class="updated">Последнее обновление: 3 декабря 2026 г.　|　Вступает в силу с момента публикации</p>
+      <p>Настоящая Политика конфиденциальности объясняет, как приложение GridLab («Приложение») обрабатывает вашу информацию. Понимая чувствительность фотографий и персональных данных, мы изначально построили Приложение вокруг одного принципа: ваши данные не покидают устройство.</p>
+      <div class="highlight"><b>Наше ключевое обещание:</b> Приложение не подключается к интернету, не требует регистрации и ничего не загружает. Ваши фотографии, снимки экрана и все результаты редактирования обрабатываются только локально на вашем устройстве и никогда его не покидают.</div>
+      <h3>1. Какие данные мы собираем</h3>
+      <ol>
+        <li><b>Личная информация: не собирается.</b> Мы не собираем ваше имя, адрес электронной почты, номер телефона, контакты, точное местоположение, идентификаторы устройства (включая IDFA) или любые сведения, которые можно связать с вашей личностью.</li>
+        <li><b>Фотографии и видео: не загружаются.</b> Фотографии и снимки экрана, выбранные для разделения, объединения, фильтров или водяного знака, считываются и сохраняются локально через системные платформы Apple (PhotosUI / Core Image / ImageIO). Они никогда не отправляются на наши серверы.</li>
+        <li><b>Данные об использовании и диагностика: не собираются.</b> В Приложении нет сторонних SDK для рекламы, аналитики или отчётов о сбоях. Поэтому поведение пользователя не фиксируется, аналитика взаимодействий не собирается, журналы сбоев не выгружаются.</li>
+        <li><b>История покупок: не обрабатывается нами.</b> Покупки внутри приложения (разовая активация Pro) осуществляются через платёжную систему App Store компании Apple. У нас нет доступа к вашему способу оплаты, номеру карты или платёжным реквизитам; мы получаем только статус покупки, необходимый для разблокировки соответствующих функций.</li>
+        <li><b>Счётчик бесплатного использования: только на устройстве.</b> Для соблюдения условий бесплатного использования Приложение может сохранять на устройстве незначительный объём данных (например, количество использований) в UserDefaults. Эти данные не выгружаются, не связаны с вашей личностью и удаляются при удалении Приложения.</li>
+      </ol>
+      <h3>2. Использование разрешений</h3>
+      <ul>
+        <li><b>Фотографии:</b> запрашивается только при нажатии кнопки «Выбрать фото» для чтения выбранных изображений и сохранения результатов в вашу фотоколлекцию. Отказ не влияет на работу остальных функций.</li>
+        <li><b>Геопозиция, микрофон, камера, контакты, уведомления:</b> Приложение не запрашивает ни одно из этих разрешений.</li>
+      </ul>
+      <h3>3. Сторонние сервисы и передача данных</h3>
+      <p>В Приложении нет сторонних SDK для рекламы, аналитики, push-уведомлений или входа через соцсети. Поэтому ваши данные никогда не передаются, не продаются и не сдаются в аренду третьим лицам. Пресеты платформ (например, Instagram, TikTok, RED/Сяохуншу) представляют собой лишь параметры соотношения сторон и количества фрагментов; никакого обмена данными или привязки аккаунта с этими платформами не происходит.</p>
+      <h3>4. Хранение и безопасность</h3>
+      <p>Все данные ваших проектов, экспортированные изображения и настройки хранятся в локальной песочнице Приложения на вашем устройстве. Вы самостоятельно решаете, включать ли синхронизацию iCloud, в разделе «Настройки → Apple ID → iCloud → iCloud Drive» iOS. Если синхронизация включена, передачу и хранение данных осуществляет Apple iCloud в соответствии с Политикой конфиденциальности Apple, и мы не имеем доступа к этим данным.</p>
+      <h3>5. Конфиденциальность детей</h3>
+      <p>Приложение не предназначено для детей младше 13 лет. В нём нет сообществ с пользовательским контентом, функций публикации или социальных функций, а также персонализации по возрасту. Мы сознательно не собираем личную информацию детей.</p>
+      <h3>6. Ваши права</h3>
+      <p>Поскольку мы не собираем и не храним никакую личную информацию, отдельный онлайн-канал для доступа к данным, их исправления или удаления не требуется. Вы можете в любой момент удалить Приложение, чтобы стереть все локальные данные и настройки с устройства.</p>
+      <h3>7. Изменения настоящей Политики</h3>
+      <p>Если в будущем в настоящую Политику конфиденциальности будут внесены существенные изменения (например, добавлена онлайн-функция), мы обновим условия на этой странице до вступления изменений в силу и, где это уместно, отобразим заметное уведомление внутри Приложения. Продолжение использования Приложения после вступления изменений в силу означает согласие с обновлённой Политикой.</p>
+      <h3>8. Контакты</h3>
+      <div class="contact">По вопросам, замечаниям и жалобам, касающимся настоящей Политики конфиденциальности, обращайтесь:<br>Электронная почта: <b>developer2021@qq.com</b><br>Мы ответим в течение 15 рабочих дней.</div>
+    </section>
+
+  </div>
+
+  <footer>
+    © 2026 拼图匠 / GridLab. All rights reserved.<br>
+    本页为静态页面，不设置任何 Cookie、不加载第三方脚本、不进行任何数据收集。
+  </footer>
+
+</div>
+
+<script>
+  (function(){
+    var select = document.getElementById('langSelect');
+    var panes = Array.prototype.slice.call(document.querySelectorAll('.pane'));
+    var chips = Array.prototype.slice.call(document.querySelectorAll('#chips button'));
+
+    function activate(lang){
+      panes.forEach(function(p){
+        p.classList.toggle('active', p.getAttribute('data-lang') === lang);
+      });
+      chips.forEach(function(b){
+        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+      });
+      if (select.value !== lang) { select.value = lang; }
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('pp_lang', lang); } catch(e){}
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    select.addEventListener('change', function(){ activate(select.value); });
+    chips.forEach(function(b){
+      b.addEventListener('click', function(){ activate(b.getAttribute('data-lang')); });
+    });
+
+    var saved = null;
+    try { saved = localStorage.getItem('pp_lang'); } catch(e){}
+    if (!saved) {
+      var nav = (navigator.language || 'en').toLowerCase();
+      if (nav.indexOf('zh-hant') === 0 || nav.indexOf('zh-tw') === 0 || nav.indexOf('zh-hk') === 0) { saved = 'zh-Hant'; }
+      else if (nav.indexOf('zh') === 0) { saved = 'zh-Hans'; }
+      else if (nav.indexOf('de') === 0) { saved = 'de'; }
+      else if (nav.indexOf('fr') === 0) { saved = 'fr'; }
+      else if (nav.indexOf('ja') === 0) { saved = 'ja'; }
+      else if (nav.indexOf('ko') === 0) { saved = 'ko'; }
+      else if (nav.indexOf('es') === 0) { saved = 'es'; }
+      else if (nav.indexOf('pt') === 0) { saved = 'pt-BR'; }
+      else if (nav.indexOf('ru') === 0) { saved = 'ru'; }
+      else { saved = 'en'; }
+    }
+    activate(saved);
+  })();
+</script>
+</body>
+</html>
