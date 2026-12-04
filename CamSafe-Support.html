@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CamSafe Support</title>
+    <style>
+        :root {
+            --primary:#0F769E;
+            --bg:#F8FAFC;
+            --text:#1e293b;
+            --border:#e2e8f0;
+        }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hiragino Sans,Apple SD Gothic Neo,sans-serif; }
+        body { background:var(--bg); color:var(--text); padding:24px; line-height:1.7; }
+        .container { max-width:860px; margin:0 auto; background:#fff; border-radius:16px; padding:40px; box-shadow:0 4px 20px rgba(0,0,0,0.08); }
+        h1 { color:var(--primary); margin-bottom:16px; font-size:28px; }
+        .lang-tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:32px; }
+        .lang-tab { padding:8px 14px; border:1px solid var(--border); border-radius:8px; cursor:pointer; user-select:none; background:#fff; transition:0.2s; font-size:14px; }
+        .lang-tab.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+        .lang-content { display:none; }
+        .lang-content.active { display:block; }
+        h2 { margin-top:26px; margin-bottom:10px; color:#0f172a; font-size:20px; }
+        p, li { margin-bottom:12px; }
+        ul { padding-left:24px; }
+        .footer { margin-top:40px; padding-top:20px; border-top:1px solid var(--border); color:#64748b; font-size:14px; }
+        a { color:var(--primary); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CamSafe Support</h1>
+
+        <div class="lang-tabs" id="tabs">
+            <div class="lang-tab active" data-lang="en">English</div>
+            <div class="lang-tab" data-lang="de">Deutsch</div>
+            <div class="lang-tab" data-lang="fr">Français</div>
+            <div class="lang-tab" data-lang="ja">日本語</div>
+            <div class="lang-tab" data-lang="ko">한국어</div>
+            <div class="lang-tab" data-lang="es">Español</div>
+            <div class="lang-tab" data-lang="pt">Português</div>
+            <div class="lang-tab" data-lang="ru">Русский</div>
+            <div class="lang-tab" data-lang="zh-Hans">简体中文</div>
+            <div class="lang-tab" data-lang="zh-Hant">繁體中文</div>
+        </div>
+
+        <!-- English -->
+        <div class="lang-content active" id="en">
+            <h2>FAQ</h2>
+            <p><strong>Q: Does CamSafe detect all hidden cameras?</strong><br>A: No. It is only an auxiliary preliminary screening tool. Battery powered offline cameras without WiFi cannot be detected by LAN scan module.</p>
+            <p><strong>Q: Will my camera images be uploaded?</strong><br>A: No. All camera frames are processed in memory locally and will never be saved or uploaded.</p>
+            <p><strong>Q: Why does the LAN scan fail?</strong><br>A: This may be caused by WiFi AP isolation. Please note the LAN scan requires the app to stay in the foreground.</p>
+            <p><strong>Q: iCloud sync is not working?</strong><br>A: Please confirm your iPhone is signed in with an Apple ID, the iCloud service is available, and the iCloud sync toggle inside CamSafe is enabled.</p>
+            <h2>Contact Support</h2>
+            <p>Email: <a href="mailto:developer2021@qq.com">developer2021@qq.com</a></p>
+        </div>
+
+        <!-- Deutsch -->
+        <div class="lang-content" id="de">
+            <h2>Häufige Fragen</h2>
+            <p><strong>F: Erkennt CamSafe alle versteckten Kameras?</strong><br>A: Nein. Es ist nur ein Hilfswerkzeug zur vorläufigen Prüfung. Batteriebetriebene Offline-Kameras ohne WLAN können vom LAN-Scan-Modul nicht erkannt werden.</p>
+            <p><strong>F: Werden meine Kamerabilder hochgeladen?</strong><br>A: Nein. Alle Kamerabilder werden lokal im Arbeitsspeicher verarbeitet und werden niemals gespeichert oder hochgeladen.</p>
+            <p><strong>F: Warum schlägt der LAN-Scan fehl?</strong><br>A: Dies kann durch WLAN-AP-Isolation verursacht werden. Der LAN-Scan erfordert, dass die App im Vordergrund bleibt.</p>
+            <p><strong>F: iCloud-Synchronisierung funktioniert nicht?</strong><br>A: Bitte prüfen Sie, ob Ihr iPhone mit einer Apple-ID angemeldet ist, der iCloud-Dienst verfügbar ist und die iCloud-Synchronisierung in CamSafe aktiviert ist.</p>
+            <h2>Support kontaktieren</h2>
+            <p>E-Mail: <a href="mailto:developer2021@qq.com">developer2021@qq.com</a></p>
+        </div>
+
+        <!-- Français -->
+        <div class="lang-content" id="fr">
+            <h2>FAQ</h2>
+            <p><strong>Q : CamSafe détecte-t-il toutes les caméras cachées ?</strong><br>A : Non. Ce n'est qu'un outil d'aide au dépistage préliminaire. Les caméras hors ligne alimentées par batterie sans Wi-Fi ne peuvent pas être détectées par le module de scan LAN.</p>
+            <p><strong>Q : Mes images de caméra seront-elles téléversées ?</strong><br>A : Non. Toutes les images de caméra sont traitées localement en mémoire et ne sont jamais enregistrées ni téléversées.</p>
+            <p><strong>Q : Pourquoi le scan LAN échoue ?</strong><br>A : Cela peut être dû à l'isolation AP WiFi. Le scan LAN nécessite que l'application reste au premier plan.</p>
+            <p><strong>Q : La synchronisation iCloud ne fonctionne pas ?</strong><br>A : Veuillez confirmer que votre iPhone est connecté à un identifiant Apple, que le service iCloud est disponible et que la synchronisation iCloud est activée dans CamSafe.</p>
+            <h2>Contacter le support</h2>
+            <p>Email : <a href="mailto:developer2021@qq.com">developer2021@qq.com</a></p>
+        </div>
+
+        <!-- 日本語 -->
+        <div class="lang-content" id="ja">
+            <h2>よくある質問</h2>
+            <p><strong>Q：CamSafeはすべての隠しカメラを検出できますか？</strong><br>A：いいえ。予備検査の補助ツールに過ぎません。Wi-Fi非対応のバッテリー式オフラインカメラはLANスキャンで検出できません。</p>
+            <p><strong>Q：カメラ画像はアップロードされますか？</strong><br>A：いいえ。カメラフレームはローカルメモリ上で処理され、保存・アップロードは行われません。</p>
+            <p><strong>Q：LANスキャンが失敗するのはなぜ？</strong><br>A：WiFi AP隔離が原因の可能性があります。LANスキャンはアプリをフォアグラウンドに維持する必要があります。</p>
+            <p><strong>Q：iCloud同期が動作しない？</strong><br>A：iPhoneにApple IDがログイン済み、iCloudサービスが利用可能、CamSafe内のiCloud同期スイッチがONになっているかご確認ください。</p>
+            <h2>サポート連絡先</h2>
+            <p>メール：<a href="mailto:developer2021@qq.com">developer2021@qq.com</a></p>
+        </div>
+
+        <!-- 한국어 -->
+        <div class="lang-content" id="ko">
+            <h2>자주 묻는 질문</h2>
+            <p><strong>Q: CamSafe는 모든 몰래카메라를 탐지하나요?</strong><br>A: 아닙니다. 예비 점검 보조 도구일 뿐이며, Wi-Fi가 없는 배터리 오프라인 카메라는 LAN 스캔 모듈로 탐지할 수 없습니다.</p>
+            <p><strong>Q: 카메라 이미지가 업로드되나요?</strong><br>A: 아닙니다. 모든 카메라 프레임은 로컬 메모리에서 처리되며 저장·업로드되지 않습니다.</p>
+            <p><strong>Q: LAN 스캔이 실패하는 이유?</strong><br>A: WiFi AP 격리로 인한 것일 수 있습니다. LAN 스캔은 앱이 포그라운드에 유지되어야 합니다.</p>
+            <p><strong>Q: iCloud 동기화가 작동하지 않아요?</strong><br>A: iPhone에 Apple ID 로그인, iCloud 서비스 정상, CamSafe 내 iCloud 동기화 스위치 활성화 여부를 확인해주세요.</p>
+            <h2>지원 문의</h2>
+            <p>이메일: <a href="mailto:developer2021@qq.com">developer2021@qq.com</a></p>
+        </div>
+
+        <!-- Español -->
+        <div class="lang-content" id="es">
+            <h2>Preguntas frecuentes</h2>
+            <p><strong>P: ¿CamSafe detecta todas las cámaras ocultas?</strong><br>A: No. Es solo una herramienta auxiliar de detección preliminar. Las cámaras offline alimentadas por batería sin Wi-Fi no pueden ser detectadas por el módulo de escaneo LAN.</p>
+            <p><strong>P: ¿Se subirán mis imágenes de cámara?</strong><br>A: No. Todos los fotogramas de la cámara se procesan localmente en memoria y nunca se guardan ni se suben.</p>
+            <p><strong>P: ¿Por qué falla el escaneo LAN?</strong><br>A: Puede ser causado por el aislamiento AP WiFi. Tenga en cuenta que el escaneo LAN requiere que la aplicación permanezca en primer plano.</p>
+            <p><strong>P: ¿La sincronización iCloud no funciona?</strong><br>A: Confirme que su iPhone tiene iniciada sesión con el Apple ID, el servicio iCloud está disponible y el interruptor de sincronización iCloud dentro de CamSafe está activado.</p>
+            <h2>Contactar soporte</h2>
+            <p>Correo: <a href="mailto:developer2021@qq.com">developer2021@qq.com</a></p>
+        </div>
+
+        <!-- Português -->
+        <div class="lang-content" id="pt">
+            <h2>Perguntas frequentes</h2>
+            <p><strong>P: O CamSafe detecta todas as câmeras escondidas?</strong><br>A: Não. É apenas uma ferramenta auxiliar de triagem preliminar. Câmeras offline alimentadas por bateria sem Wi-Fi não podem ser detectadas pelo módulo de varredura LAN.</p>
+            <p><strong>P: Minhas imagens da câmera serão enviadas?</strong><br>A: Não. Todos os quadros da câmera são processados localmente na memória e nunca são salvos ou enviados.</p>
+            <p><strong>P: Por que a varredura LAN falha?</strong><br>A: Isso pode ser causado pelo isolamento AP do WiFi. Observe que a varredura LAN exige que o aplicativo permaneça em primeiro plano.</p>
+            <p><strong>P: A sincronização iCloud não funciona?</strong><br>A: Confirme que o iPhone está conectado ao Apple ID, o serviço iCloud está disponível e a chave de sincronização iCloud dentro do CamSafe está ativada.</p>
+            <h2>Contatar suporte</h2>
+            <p>E-mail: <a href="mailto:developer2021@qq.com">developer2021@qq.com</a></p>
+        </div>
+
+        <!-- Русский -->
+        <div class="lang-content" id="ru">
+            <h2>Часто задаваемые вопросы</h2>
+            <p><strong>В: CamSafe обнаруживает все скрытые камеры?</strong><br>О: Нет. Это только вспомогательный инструмент предварительной проверки. Автономные камеры на батарейках без Wi-Fi не могут быть обнаружены модулем сканирования локальной сети.</p>
+            <p><strong>В: Изображения с камеры будут загружаться?</strong><br>О: Нет. Все кадры камеры обрабатываются локально в памяти, не сохраняются и не загружаются.</p>
+            <p><strong>В: Почему сканирование LAN не работает?</strong><br>О: Возможна изоляция точек доступа WiFi. Для сканирования LAN приложение должно оставаться на переднем плане.</p>
+            <p><strong>В: Синхронизация iCloud не работает?</strong><br>О: Проверьте вход в Apple ID, доступность сервиса iCloud и включение переключателя синхронизации iCloud внутри CamSafe.</p>
+            <h2>Связаться с поддержкой</h2>
+            <p>Email: <a href="mailto:developer2021@qq.com">developer2021@qq.com</a></p>
+        </div>
+
+        <!-- 简体中文 -->
+        <div class="lang-content" id="zh-Hans">
+            <h2>常见问题 FAQ</h2>
+            <p><strong>Q：CamSafe 是否可以检出全部隐藏摄像头？</strong><br>A：不可以，它仅为辅助初筛工具。无WiFi的电池离线摄像头，局域网扫描模块无法识别。</p>
+            <p><strong>Q：相机画面会上传吗？</strong><br>A：不会，所有相机帧仅在本地内存处理，不会保存、不会上传。</p>
+            <p><strong>Q：局域网扫描失败是什么原因？</strong><br>A：大概率是WiFi AP隔离导致，另外局域网扫描要求App保持前台运行。</p>
+            <p><strong>Q：iCloud同步异常？</strong><br>A：请确认iPhone已经登录Apple ID、iCloud服务正常，并且CamSafe内部的iCloud同步开关已经打开。</p>
+            <h2>联系支持</h2>
+            <p>邮箱：<a href="mailto:developer2021@qq.com">developer2021@qq.com</a></p>
+        </div>
+
+        <!-- 繁體中文 -->
+        <div class="lang-content" id="zh-Hant">
+            <h2>常見問題 FAQ</h2>
+            <p><strong>Q：CamSafe 是否可以偵出全部隱藏攝影機？</strong><br>A：不可以，它僅為輔助初篩工具。無WiFi的電池離線攝影機，區域網路掃描模組無法辨識。</p>
+            <p><strong>Q：相機畫面會上傳嗎？</strong><br>A：不會，所有相機畫面僅在本機記憶體處理，不會儲存、不會上傳。</p>
+            <p><strong>Q：區域網路掃描失敗是什麼原因？</strong><br>A：可能是WiFi AP隔離所導致，另外區域網路掃描需維持App在前景執行。</p>
+            <p><strong>Q：iCloud 同步異常？</strong><br>A：請確認iPhone已登入Apple ID、iCloud服務正常，且CamSafe內部的iCloud同步開關已開啟。</p>
+            <h2>聯絡支援</h2>
+            <p>信箱：<a href="mailto:developer2021@qq.com">developer2021@qq.com</a></p>
+        </div>
+
+        <div class="footer">
+            <a href="./privacy.html">返回隐私政策 / Back to Privacy Policy</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var tabs = document.querySelectorAll('#tabs .lang-tab');
+            var contents = document.querySelectorAll('.lang-content');
+            tabs.forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    var lang = tab.getAttribute('data-lang');
+                    tabs.forEach(function (t) { t.classList.remove('active'); });
+                    contents.forEach(function (c) { c.classList.remove('active'); });
+                    tab.classList.add('active');
+                    var target = document.getElementById(lang);
+                    if (target) { target.classList.add('active'); }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
